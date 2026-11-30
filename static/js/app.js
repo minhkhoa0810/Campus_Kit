@@ -1799,13 +1799,18 @@ document.addEventListener('DOMContentLoaded', () => {
     let exams = [];
     try {
       const saved = JSON.parse(localStorage.getItem(EXAM_KEY) || 'null');
-      exams = Array.isArray(saved) && saved.length ? saved : [
-        { id: 'ex-1', name: 'Giải tích 1B', date: addDaysISO(3) },
-        { id: 'ex-2', name: 'Nhập môn Lập trình', date: addDaysISO(7) },
+      exams = Array.isArray(saved) && saved.length ? saved.map((ex) => ({
+        ...ex,
+        name: String(ex.name || '')
+          .replace(/Giải tích 1B/gi, 'Vi tích phân 1')
+          .replace(/Nhập môn Lập trình/gi, 'Cơ sở lập trình')
+      })) : [
+        { id: 'ex-1', name: 'Vi tích phân 1', date: addDaysISO(3) },
+        { id: 'ex-2', name: 'Cơ sở lập trình', date: addDaysISO(7) },
         { id: 'ex-3', name: 'Xác suất Thống kê', date: addDaysISO(12) }
       ];
     } catch {
-      exams = [{ id: 'ex-1', name: 'Giải tích 1B', date: addDaysISO(3) }];
+      exams = [{ id: 'ex-1', name: 'Vi tích phân 1', date: addDaysISO(3) }];
     }
 
     const defaultChecklist = [
@@ -1952,9 +1957,14 @@ document.addEventListener('DOMContentLoaded', () => {
     let deadlines = [];
     try {
       const saved = JSON.parse(localStorage.getItem(DL_KEY) || 'null');
-      deadlines = Array.isArray(saved) && saved.length ? saved : [
+      deadlines = Array.isArray(saved) && saved.length ? saved.map((dl) => ({
+        ...dl,
+        title: String(dl.title || '')
+          .replace(/Giải tích 1B/gi, 'Vi tích phân 1')
+          .replace(/Nhập môn Lập trình/gi, 'Cơ sở lập trình')
+      })) : [
         { id: 'dl-1', title: 'Hoàn thiện đồ án Hugo CampusKit', priority: 'high', due: addDaysISO2(2), done: false },
-        { id: 'dl-2', title: 'Ôn tập đề thi Giải tích 1B', priority: 'week', due: addDaysISO2(4), done: false },
+        { id: 'dl-2', title: 'Ôn tập đề thi Vi tích phân 1', priority: 'week', due: addDaysISO2(4), done: false },
         { id: 'dl-3', title: 'Nộp bài Lab tuần 10', priority: 'normal', due: addDaysISO2(6), done: true }
       ];
     } catch {
