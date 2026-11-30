@@ -203,21 +203,21 @@
   - Hộp 12 cây dùng trọn học kỳ cho các môn thi trắc nghiệm, phác thảo và ghi chú nhanh
   image: images/prod-13.jpg
 - id: prod-14
-  name: Giá Đỡ Laptop Nhôm Đế Phẳng Tản Nhiệt Tổ Ong AeroFlex Z2
+  name: Giá Đỡ Laptop Nhôm Đế Xoay 360° Tản Nhiệt AeroFlex Z2
   category: Tiện ích không gian
   subCategory: Giá đỡ laptop
   featured: false
   price: 69000
   originalPrice: 99000
   discountPercent: 30
-  badge: TẢN NHIỆT TỔ ONG
-  specs: Hợp kim nhôm CNC dày 4mm • Mặt tản nhiệt tổ ong • Trục kép chỉnh độ cao linh hoạt
+  badge: ĐẾ XOAY 360°
+  specs: Hợp kim nhôm nguyên khối • Đế xoay tròn 360° • Trục kép chỉnh độ cao linh hoạt
   warranty: 1 đổi 1 trong 30 ngày • Bảo hành khung 12 tháng
   stock: Còn hàng tại điểm nhận hàng
   highlights:
-  - Thiết kế lỗ tản nhiệt tổ ong thoáng khí giúp máy luôn mát khi chạy đồ án và lập trình
-  - Trục kép bản lề siêu chắc chịu tải đến 10kg, tùy chỉnh linh hoạt độ cao và góc nghiêng
-  - Đế phẳng rộng kèm 4 đệm silicone chống trượt, tương thích Laptop và iPad 11"–17"
+  - Đế xoay tròn 360° mượt mà giúp dễ dàng chia sẻ màn hình khi làm việc nhóm trên lớp
+  - Mặt đỡ khoét khe thoáng lớn tản nhiệt nhanh, giữ máy luôn mát khi chạy đồ án
+  - Trục kép bản lề chắc chắn kèm 4 đệm silicone chống trượt, tương thích Laptop & iPad 11"–17"
   image: images/prod-14.jpg
 - id: prod-15
   name: Bộ 2 Chân Đế Tản Nhiệt Mini Dán Đáy Laptop Hợp Kim Kẽm
