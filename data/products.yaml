@@ -644,3 +644,37 @@
   - Bề mặt thép xước mờ tối giản không bám vân tay, không đọng sương làm ướt vở trong balo
   - Nắp vặn gioăng silicone kín khít chống tràn tuyệt đối, dáng trụ thon gọn vừa hộc balo
   image: images/prod-40.jpg
+- id: prod-41
+  name: Bút Xóa Nước Thiên Long CP-02 Đầu Kim Loại (12ml)
+  category: Workspace
+  subCategory: Khác
+  featured: false
+  price: 19000
+  originalPrice: 25000
+  discountPercent: 24
+  badge: KHÔ NHANH • CHE PHỦ TỐT
+  specs: Dung tích 12ml • Đầu xóa kim loại lò xo êm • Mực xóa trắng sáng nhanh khô
+  warranty: Đổi mới 7 ngày nếu lỗi đầu xóa hoặc tắc mực
+  stock: Còn hàng tại điểm nhận hàng
+  highlights:
+  - Đầu xóa bằng kim loại có lò xo đàn hồi tốt giúp ra mực đều, không bị chảy lem trên giấy
+  - Mực xóa trắng mịn độ che phủ cao, khô nhanh tức thì để viết đè ngay không nhòe chữ
+  - Thân nhựa dẹt dễ bóp kiểm soát lượng mực, dung tích 12ml dùng gọn cả học kỳ
+  image: images/prod-41.jpg
+- id: prod-42
+  name: Bộ Compa Kim Loại G-Star Kèm Bút Chì & Hộp Nhựa
+  category: Workspace
+  subCategory: Khác
+  featured: false
+  price: 29000
+  originalPrice: 39000
+  discountPercent: 26
+  badge: KIM LOẠI CHẮC CHẮN
+  specs: Thân hợp kim chắc tay • Kèm đầu gắn chì & ống ruột chì dự phòng • Hộp nhựa cứng bảo vệ
+  warranty: Đổi mới 7 ngày nếu lỏng khớp hoặc gãy hộp
+  stock: Còn hàng tại điểm nhận hàng
+  highlights:
+  - Thân compa bằng kim loại cứng cáp, khớp mở mượt giữ cố định bán kính chuẩn xác khi quay
+  - Tặng kèm đầu giữ chì và hộp ruột chì dự phòng, phục vụ vẽ hình học và kỹ thuật
+  - Hộp nhựa trong đóng mở gọn gàng bảo vệ đầu kim an toàn khi cất trong hộp bút hoặc balo
+  image: images/prod-42.jpg
