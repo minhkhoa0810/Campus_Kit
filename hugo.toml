@@ -77,7 +77,7 @@ disableKinds = ["taxonomy", "term"]
   weight = 1
 
 [[menu.categories]]
-  name = "Dụng cụ viết"
+  name = "Bút viết"
   identifier = "Stationery"
   url = "#featured-products"
   weight = 2
