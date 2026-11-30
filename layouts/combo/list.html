@@ -16,7 +16,7 @@
           Combo Tiết Kiệm. <span class="text-[#6e6e73]">Chọn sẵn đủ món, thêm giỏ 1 chạm.</span>
         </h1>
         <p class="text-sm sm:text-[15px] text-[#424245] mt-3 max-w-2xl leading-relaxed">
-          Mỗi combo được ghép sẵn từ những sản phẩm thật đang có trên CampusKit — tiết kiệm ngay 10%–12% so với mua lẻ từng món và vẫn áp dụng được mã ưu đãi sinh viên.
+          Mỗi combo được ghép sẵn từ những sản phẩm thật đang có trên CampusKit — tiết kiệm ngay 13%–14% so với mua lẻ từng món và vẫn áp dụng được mã ưu đãi sinh viên.
         </p>
       </div>
       <a href="{{ "san-pham/" | relURL }}" class="ck-pill-outline shrink-0 self-start lg:self-auto">
@@ -29,38 +29,42 @@
 {{- $combos := slice
   (dict
     "id" "combo-phong-thi"
-    "tag" "TIẾT KIỆM 10% • MÙA THI"
+    "tag" "TIẾT KIỆM 13% • MÙA THI"
     "tagCls" "bg-[#fff0e0] text-[#b64400]"
     "title" "Combo Phòng Thi Cấp Tốc"
     "subtitle" "Đủ máy tính chuẩn phòng thi, bút chì 2B tô trắc nghiệm, bút gel dự phòng và bút highlight ôn đề."
-    "discount" 10
+    "discount" 13
+    "comboPrice" 639000
     "products" (slice "prod-37" "prod-13" "prod-26" "prod-11")
   )
   (dict
     "id" "combo-ban-hoc"
-    "tag" "TIẾT KIỆM 12% • PHỔ BIẾN NHẤT"
+    "tag" "TIẾT KIỆM 14% • PHỔ BIẾN NHẤT"
     "tagCls" "bg-[#dcebfb] text-[#005bb5]"
     "title" "Combo Bàn Học Tối Giản"
     "subtitle" "Trọn bộ 5 món tối ưu tư thế ngồi học và ghi chép gọn gàng: giá đỡ, phím mỏng, chuột êm, sổ MUJI và bút gel."
-    "discount" 12
+    "discount" 14
+    "comboPrice" 1079000
     "products" (slice "prod-1" "prod-18" "prod-5" "prod-3" "prod-26")
   )
   (dict
     "id" "combo-on-thi"
-    "tag" "TIẾT KIỆM 12% • CHỐNG ỒN"
+    "tag" "TIẾT KIỆM 14% • CHỐNG ỒN"
     "tagCls" "bg-[#e8e2f9] text-[#52437a]"
     "title" "Combo Ôn Thi Tập Trung"
     "subtitle" "Phím cơ Aula F75, chuột Silent M331, tai nghe chống ồn Baseus ANC và đèn học 360° cho những phiên học sâu."
-    "discount" 12
+    "discount" 14
+    "comboPrice" 1499000
     "products" (slice "prod-16" "prod-5" "prod-33" "prod-4")
   )
   (dict
     "id" "combo-tan-sv"
-    "tag" "TIẾT KIỆM 10% • ĐI HỌC HẰNG NGÀY"
+    "tag" "TIẾT KIỆM 13% • ĐI HỌC HẰNG NGÀY"
     "tagCls" "bg-[#e1f3ec] text-[#2d624f]"
     "title" "Combo Tân Sinh Viên"
     "subtitle" "Sẵn sàng lên giảng đường mỗi ngày với balo chống nước, túi chống sốc laptop, bình giữ nhiệt và sổ tay B5."
-    "discount" 10
+    "discount" 13
+    "comboPrice" 399000
     "products" (slice "prod-38" "prod-39" "prod-40" "prod-3")
   )
 -}}
@@ -78,8 +82,8 @@
             {{- $resolved = $resolved | append . -}}
           {{- end -}}
         {{- end -}}
-        {{- $saveAmt := div (mul $rawTotal $combo.discount) 100 -}}
-        {{- $comboPrice := sub $rawTotal $saveAmt -}}
+        {{- $comboPrice := $combo.comboPrice | default (add (mul (div (sub (sub $rawTotal (div (mul $rawTotal $combo.discount) 100)) 1000) 10000) 10000) 9000) -}}
+        {{- $saveAmt := sub $rawTotal $comboPrice -}}
 
         <article class="ck-section-box p-6 sm:p-8 flex flex-col justify-between space-y-6">
           <div class="space-y-5">
