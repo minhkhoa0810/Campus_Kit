@@ -1358,26 +1358,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Live Persistent Countdown Timer (Homepage & /ma-giam-gia/)
+  // Real-Time Synchronized Countdown Timer (Homepage & /ma-giam-gia/)
+  // Synced identically across all devices to Vietnam time (UTC+7) matching voucher expiry 31/12/2026
   if (document.getElementById('cdDays') || document.getElementById('cdSeconds')) {
-    const CD_END_KEY = 'campuskit_flashsale_end_v1';
-    const DEFAULT_DURATION_MS = (5 * 86400 + 14 * 3600 + 48 * 60 + 32) * 1000;
-    let targetEndMs = 0;
-    try {
-      targetEndMs = Number(localStorage.getItem(CD_END_KEY)) || 0;
-    } catch (_) {}
-    if (!targetEndMs || targetEndMs - Date.now() < 3600 * 1000) {
-      targetEndMs = Date.now() + DEFAULT_DURATION_MS;
-      try { localStorage.setItem(CD_END_KEY, String(targetEndMs)); } catch (_) {}
-    }
+    const getRealTargetEndMs = () => {
+      const now = Date.now();
+      const promoEnd = new Date('2026-12-31T23:59:59+07:00').getTime();
+      if (promoEnd > now) return promoEnd;
+      // Fallback for future years: end of current month in local time
+      const d = new Date(now);
+      return new Date(d.getFullYear(), d.getMonth() + 1, 0, 23, 59, 59, 999).getTime();
+    };
 
     const tickCountdown = (animateSec) => {
-      let diffSec = Math.floor((targetEndMs - Date.now()) / 1000);
-      if (diffSec <= 0) {
-        targetEndMs = Date.now() + DEFAULT_DURATION_MS;
-        try { localStorage.setItem(CD_END_KEY, String(targetEndMs)); } catch (_) {}
-        diffSec = Math.floor(DEFAULT_DURATION_MS / 1000);
-      }
+      const targetEndMs = getRealTargetEndMs();
+      const diffSec = Math.max(0, Math.floor((targetEndMs - Date.now()) / 1000));
       const d = document.getElementById('cdDays');
       const h = document.getElementById('cdHours');
       const m = document.getElementById('cdMinutes');
