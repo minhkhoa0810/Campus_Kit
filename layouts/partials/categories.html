@@ -136,12 +136,14 @@
             <!-- Editorial Copy, Harmonized Sale Price & CTAs -->
             <div class="lg:col-span-7 order-2 {{ if $camp.reverse }}lg:order-2{{ else }}lg:order-1{{ end }} space-y-3.5 sm:space-y-4">
               <div class="flex flex-wrap items-center gap-2.5">
-                <span class="inline-flex items-center rounded-full {{ $camp.badgeBg }} px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.06em]">
-                  Sản phẩm chủ lực • {{ $heroProd.badge | default "Nổi bật" }}
-                </span>
-                <span class="text-xs font-medium {{ if $camp.dark }}text-white/70{{ else }}text-[#6e6e73]{{ end }}">
+                <span class="inline-flex items-center rounded-full {{ $camp.badgeBg }} px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.06em]">
                   {{ $heroProd.subCategory }}
                 </span>
+                {{- if $heroProd.badge }}
+                <span class="text-xs font-medium uppercase tracking-[0.04em] {{ if $camp.dark }}text-white/70{{ else }}text-[#6e6e73]{{ end }}">
+                  {{ $heroProd.badge }}
+                </span>
+                {{- end }}
               </div>
 
               <div>
