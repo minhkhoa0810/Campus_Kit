@@ -633,12 +633,12 @@ document.addEventListener('DOMContentLoaded', () => {
       `
     },
     'contact-support': {
-      tag: 'Hợp tác CLB Sinh viên',
-      title: 'Đồng hành cùng CLB & Đại sứ CampusKit',
+      tag: 'Mua chung Phòng KTX',
+      title: 'Ưu đãi gom đơn cùng phòng KTX & Nhóm học',
       html: `
         <div class="space-y-3 text-sm text-[#6e6e73] leading-relaxed">
-          <p>• CampusKit tài trợ học phẩm, giải thưởng cuộc thi học thuật, Hackathon và chào đón Tân sinh viên cho các CLB / Đội / Nhóm thuộc ĐHQG và các trường đại học trên toàn quốc.</p>
-          <p>• Liên hệ trực tiếp phòng Đối ngoại Sinh viên qua email <strong class="text-[#0071e3] font-medium">hello@campuskit.vn</strong> hoặc Hotline <strong class="text-[#1d1d1f] font-semibold">1900 6868</strong>.</p>
+          <p>• Rủ bạn cùng phòng KTX hoặc nhóm học gom đơn từ <strong class="text-[#1d1d1f] font-semibold">799.000₫</strong> để nhập mã <strong class="text-[#0071e3] font-semibold">NHOMKTX100</strong> giảm thẳng 100.000₫ và miễn phí giao hỏa tốc 2H tận sảnh tòa.</p>
+          <p>• Liên hệ hỗ trợ gom đơn qua email <strong class="text-[#0071e3] font-medium">hello@campuskit.vn</strong> hoặc Hotline <strong class="text-[#1d1d1f] font-semibold">1900 6868</strong>.</p>
         </div>
       `
     }
@@ -1358,30 +1358,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Countdown Timer (Homepage & /ma-giam-gia/)
-  if (document.getElementById('cdDays')) {
-    let remainingSeconds = 5 * 86400 + 14 * 3600 + 48 * 60 + 32;
-    setInterval(() => {
-      if (remainingSeconds <= 0) remainingSeconds = 5 * 86400;
+  // Live Persistent Countdown Timer (Homepage & /ma-giam-gia/)
+  if (document.getElementById('cdDays') || document.getElementById('cdSeconds')) {
+    const CD_END_KEY = 'campuskit_flashsale_end_v1';
+    const DEFAULT_DURATION_MS = (5 * 86400 + 14 * 3600 + 48 * 60 + 32) * 1000;
+    let targetEndMs = 0;
+    try {
+      targetEndMs = Number(localStorage.getItem(CD_END_KEY)) || 0;
+    } catch (_) {}
+    if (!targetEndMs || targetEndMs - Date.now() < 3600 * 1000) {
+      targetEndMs = Date.now() + DEFAULT_DURATION_MS;
+      try { localStorage.setItem(CD_END_KEY, String(targetEndMs)); } catch (_) {}
+    }
+
+    const tickCountdown = (animateSec) => {
+      let diffSec = Math.floor((targetEndMs - Date.now()) / 1000);
+      if (diffSec <= 0) {
+        targetEndMs = Date.now() + DEFAULT_DURATION_MS;
+        try { localStorage.setItem(CD_END_KEY, String(targetEndMs)); } catch (_) {}
+        diffSec = Math.floor(DEFAULT_DURATION_MS / 1000);
+      }
       const d = document.getElementById('cdDays');
       const h = document.getElementById('cdHours');
       const m = document.getElementById('cdMinutes');
       const s = document.getElementById('cdSeconds');
-      if (d) d.textContent = String(Math.floor(remainingSeconds / 86400)).padStart(2, '0');
-      if (h) h.textContent = String(Math.floor((remainingSeconds % 86400) / 3600)).padStart(2, '0');
-      if (m) m.textContent = String(Math.floor((remainingSeconds % 3600) / 60)).padStart(2, '0');
+      if (d) d.textContent = String(Math.floor(diffSec / 86400)).padStart(2, '0');
+      if (h) h.textContent = String(Math.floor((diffSec % 86400) / 3600)).padStart(2, '0');
+      if (m) m.textContent = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
       if (s) {
-        s.textContent = String(remainingSeconds % 60).padStart(2, '0');
-        if (window.gsap && Motion.enabled) {
+        s.textContent = String(diffSec % 60).padStart(2, '0');
+        if (animateSec && window.gsap && Motion.enabled) {
           window.gsap.fromTo(
             s,
             { scale: 1.15 },
-            { scale: 1, duration: 0.28, ease: 'power2.out', clearProps: 'transform' }
+            { scale: 1, duration: 0.25, ease: 'power2.out', clearProps: 'transform' }
           );
         }
       }
-      remainingSeconds -= 1;
-    }, 1000);
+    };
+
+    tickCountdown(false);
+    setInterval(() => tickCountdown(true), 1000);
   }
 
   // ===========================================================================

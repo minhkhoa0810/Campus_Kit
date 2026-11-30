@@ -465,7 +465,7 @@
   price: 10000
   originalPrice: 14000
   discountPercent: 29
-  badge: CHUẨN NHẬT BẢN
+  badge: SẠCH KHÔNG RÁCH GIẤY
   specs: Chất liệu PVC mềm dẻo • Tẩy sạch không rách giấy • Ít vụn gom thành dải gọn gàng
   warranty: Đổi mới 7 ngày nếu lỗi sản xuất
   stock: Còn hàng tại điểm nhận hàng
@@ -557,7 +557,7 @@
   highlights:
   - Tích hợp sẵn các hàm tính lãi đơn, lãi kép và dòng tiền — cực tiện cho sinh viên khối Kinh tế
   - Hỗ trợ giải hệ phương trình, ma trận 4×4, thống kê và tìm giới hạn hàm số tốc độ cao
-  - Vỏ trắng nhám thanh lịch, bố cục phím rõ ràng dễ thao tác trong phòng thi
+  - Vỏ xám nhám thanh lịch, bố cục phím rõ ràng dễ thao tác trong phòng thi
   image: images/prod-35.jpg
 - id: prod-36
   name: Máy Tính Khoa Học Thiên Long Flexio Fx799VN (Trắng)
@@ -591,7 +591,7 @@
   highlights:
   - Tốc độ xử lý nhanh gấp 4 lần thế hệ cũ, hỗ trợ giải phương trình bậc 4 và bất phương trình
   - Màn hình LCD độ phân giải cao hiển thị Tiếng Việt trực quan giúp thao tác cực nhanh
-  - Phiên bản màu Xanh Pastel trẻ trung, được Bộ GD&ĐT cho phép mang vào phòng thi
+  - Phiên bản màu Đen tối giản bền đẹp, được Bộ GD&ĐT cho phép mang vào phòng thi
   image: images/prod-37.jpg
 - id: prod-38
   name: Balo Laptop Nhỏ Gọn Chống Nước GUBAG GB-BL01 (Xám Ghi)

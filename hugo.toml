@@ -19,7 +19,7 @@ disableKinds = ["taxonomy", "term"]
     collectionTag = "WINTER EXAM COLLECTION • 2026"
     badge = "CAMPUS SPECIAL"
     badgeSub = "Dành riêng cho Sinh viên"
-    countdownTitle = "Ưu đãi tháng 11 - Săn sale đón kỳ thi"
+    countdownTitle = "Ưu đãi mùa thi cuối kỳ - Săn sale đón kỳ thi"
     discountUpTo = "Lên đến 35%"
 
 # =============================================================================

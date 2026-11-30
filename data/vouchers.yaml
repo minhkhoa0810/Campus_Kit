@@ -8,7 +8,7 @@
   categoryReq: "all"
   eduOnly: false
   usedPercent: 78
-  expiry: "30/11/2026"
+  expiry: "31/12/2026"
   desc: "Áp dụng cho mọi sản phẩm tại CampusKit với đơn hàng từ 199.000₫ (Giảm tối đa 70.000₫)."
 
 - code: "EDU15VIP"
@@ -34,7 +34,7 @@
   categoryReq: "all"
   eduOnly: false
   usedPercent: 64
-  expiry: "30/11/2026"
+  expiry: "31/12/2026"
   desc: "Giảm trực tiếp 50.000₫ cho đơn hàng từ 399.000₫ khi nâng cấp góc học tập mùa ôn thi."
 
 - code: "NHOMKTX100"
@@ -47,7 +47,7 @@
   categoryReq: "all"
   eduOnly: false
   usedPercent: 51
-  expiry: "30/11/2026"
+  expiry: "31/12/2026"
   desc: "Rủ bạn cùng phòng KTX gom đơn từ 799.000₫ để giảm thẳng 100.000₫ và miễn phí giao 2H tận sảnh tòa."
 
 - code: "DEALDEM30"
@@ -60,7 +60,7 @@
   categoryReq: "all"
   eduOnly: false
   usedPercent: 85
-  expiry: "25/11/2026"
+  expiry: "31/12/2026"
   desc: "Ưu đãi 30.000₫ cho đơn từ 249.000₫ gồm đèn học chống cận, đồng hồ Pomodoro hoặc sổ còng."
 
 - code: "FREESHIPKTX"
