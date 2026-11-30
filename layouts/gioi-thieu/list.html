@@ -220,22 +220,50 @@
       </div>
     </div>
 
-    <!-- Quick Contact Support Form -->
-    <form id="contactSupportForm" class="rounded-2xl bg-[#f5f5f7] border border-black/[0.05] p-5 space-y-3">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-        <h3 class="text-[15px] font-semibold text-[#1d1d1f]">Gửi tin nhắn liên hệ nhanh</h3>
-        <span class="text-[11.5px] text-[#6e6e73]">Phản hồi trong ngày qua Email / Zalo</span>
+    <!-- Quick Contact Support Form + Website QR Card (Synced with Poster A1) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      <form id="contactSupportForm" class="lg:col-span-8 rounded-2xl bg-[#f5f5f7] border border-black/[0.05] p-5 flex flex-col justify-between space-y-3">
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <h3 class="text-[15px] font-semibold text-[#1d1d1f]">Gửi tin nhắn liên hệ nhanh</h3>
+            <span class="text-[11.5px] text-[#6e6e73]">Phản hồi trong ngày qua Email / Zalo</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="contactNameInput" type="text" required placeholder="Họ và tên của bạn *" class="w-full rounded-xl border border-[#d2d2d7] bg-white px-3.5 py-2.5 text-xs text-[#1d1d1f] placeholder-[#86868b] focus:outline-none focus:border-[#0071e3]" />
+            <input id="contactInfoInput" type="text" required placeholder="Số điện thoại hoặc Email .edu.vn *" class="w-full rounded-xl border border-[#d2d2d7] bg-white px-3.5 py-2.5 text-xs text-[#1d1d1f] placeholder-[#86868b] focus:outline-none focus:border-[#0071e3]" />
+          </div>
+          <textarea id="contactMsgInput" rows="3" required placeholder="Bạn cần tư vấn sản phẩm, đặt combo hay hỗ trợ đơn hàng?" class="w-full rounded-xl border border-[#d2d2d7] bg-white px-3.5 py-2.5 text-xs text-[#1d1d1f] placeholder-[#86868b] focus:outline-none focus:border-[#0071e3]"></textarea>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-1">
+          <span id="contactFormStatus" class="text-xs font-medium text-[#1d7d3f] hidden">Đã tiếp nhận tin nhắn! Nhóm CampusKit sẽ liên hệ lại sớm nhất.</span>
+          <button type="submit" class="ck-pill-blue ml-auto px-5 py-2 text-xs font-medium">Gửi liên hệ ›</button>
+        </div>
+      </form>
+
+      <!-- Website QR Code Card (Exact QR from Poster A1) -->
+      <div class="lg:col-span-4 rounded-2xl bg-gradient-to-br from-[#0B172B] via-[#122544] to-[#1A335C] text-white p-5 flex flex-col items-center justify-center text-center gap-3 shadow-[0_12px_30px_rgba(11,23,43,0.18)] border border-white/[0.08]">
+        <span class="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-amber-300">Quét mã ngay</span>
+        <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-2xl bg-white p-2 shadow-[0_8px_24px_rgba(0,0,0,0.22)]">
+          <img
+            src="{{ "images/qr-campuskit.png" | relURL }}"
+            alt="Mã QR truy cập website CampusKit trên điện thoại"
+            loading="lazy"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div class="space-y-0.5">
+          <p class="text-[13px] font-semibold text-white">Trải nghiệm web trên điện thoại</p>
+          <a
+            href="{{ .Site.BaseURL }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[11px] text-sky-300 hover:underline break-all"
+          >
+            minhkhoa0810.github.io/Campus_Kit
+          </a>
+        </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <input id="contactNameInput" type="text" required placeholder="Họ và tên của bạn *" class="w-full rounded-xl border border-[#d2d2d7] bg-white px-3.5 py-2.5 text-xs text-[#1d1d1f] placeholder-[#86868b] focus:outline-none focus:border-[#0071e3]" />
-        <input id="contactInfoInput" type="text" required placeholder="Số điện thoại hoặc Email .edu.vn *" class="w-full rounded-xl border border-[#d2d2d7] bg-white px-3.5 py-2.5 text-xs text-[#1d1d1f] placeholder-[#86868b] focus:outline-none focus:border-[#0071e3]" />
-      </div>
-      <textarea id="contactMsgInput" rows="2" required placeholder="Bạn cần tư vấn sản phẩm, đặt combo theo lớp hay hỗ trợ đơn hàng?" class="w-full rounded-xl border border-[#d2d2d7] bg-white px-3.5 py-2.5 text-xs text-[#1d1d1f] placeholder-[#86868b] focus:outline-none focus:border-[#0071e3]"></textarea>
-      <div class="flex items-center justify-between gap-3">
-        <span id="contactFormStatus" class="text-xs font-medium text-[#1d7d3f] hidden">Đã tiếp nhận tin nhắn! Nhóm CampusKit sẽ liên hệ lại sớm nhất.</span>
-        <button type="submit" class="ck-pill-blue ml-auto px-5 py-2 text-xs font-medium">Gửi liên hệ ›</button>
-      </div>
-    </form>
+    </div>
   </div>
 
   <!-- 4. Team Members Section (1 + 4 Hierarchical Card Layout) -->
