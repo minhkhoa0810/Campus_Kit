@@ -1,4 +1,4 @@
-// CampusKit — Apple Store Vietnam Design System Unified Controller (static/js/app.js)
+// CampusKit — CampusKit Design System Unified Controller (static/js/app.js)
 document.addEventListener('DOMContentLoaded', () => {
   // ===========================================================================
   // 1. GLOBAL DATA & PERSISTENT STATE
@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
     appliedVoucher: null,
     eduUser: null,
     placedOrders: [],
+    productReviews: {},
     pomoSessions: 2,
     pomoTasks: [
       { id: 't1', text: 'Ôn tập chương 3 & làm 15 câu trắc nghiệm', done: true },
@@ -54,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ...saved,
         cart: Array.isArray(saved.cart) ? saved.cart : defaultPersisted.cart,
         placedOrders: Array.isArray(saved.placedOrders) ? saved.placedOrders : [],
+        productReviews: saved.productReviews && typeof saved.productReviews === 'object' ? saved.productReviews : {},
         pomoTasks: Array.isArray(saved.pomoTasks) ? saved.pomoTasks : defaultPersisted.pomoTasks
       };
     }
@@ -135,9 +137,9 @@ document.addEventListener('DOMContentLoaded', () => {
   syncHeaderUser();
 
   // ===========================================================================
-  // 1B. APPLE SEARCH CURTAIN & HORIZONTAL SHELF PADDLES
+  // 1B. Search Curtain & HORIZONTAL SHELF PADDLES
   // ===========================================================================
-  const searchCurtain = document.getElementById('appleSearchCurtain');
+  const searchCurtain = document.getElementById('ckSearchCurtain');
   const openSearchCurtainBtn = document.getElementById('openSearchCurtainBtn');
   const closeSearchCurtainBtn = document.getElementById('closeSearchCurtainBtn');
   const desktopInput = document.getElementById('desktopSearchInput');
@@ -198,8 +200,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Apple Store Horizontal Shelf Paddles ([data-shelf-prev], [data-shelf-next], [data-shelf-track])
-  function initAppleShelves() {
+  // CampusKit Horizontal Shelf Paddles ([data-shelf-prev], [data-shelf-next], [data-shelf-track])
+  function initShelfPaddles() {
     const tracks = document.querySelectorAll('[data-shelf-track]');
     if (!tracks.length) return;
 
@@ -243,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
     syncAllShelves();
     requestAnimationFrame(syncAllShelves);
   }
-  initAppleShelves();
+  initShelfPaddles();
 
   // ===========================================================================
   // 2. VOUCHER & CART ENGINE (CROSS-PAGE)
@@ -295,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="py-16 text-center space-y-3">
           <p class="text-base font-semibold tracking-tight text-[#1d1d1f]">Giỏ hàng của bạn đang trống.</p>
           <p class="text-xs text-[#6e6e73]">Khám phá dụng cụ học tập tối giản cho mùa thi ngay hôm nay.</p>
-          <a href="${resolveAsset('san-pham/')}" class="as-pill-blue inline-flex items-center justify-center rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs font-medium px-5 py-2.5 shadow-sm transition-all">
+          <a href="${resolveAsset('san-pham/')}" class="ck-pill-blue inline-flex items-center justify-center rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs font-medium px-5 py-2.5 shadow-sm transition-all">
             Khám phá sản phẩm
           </a>
         </div>
@@ -403,10 +405,35 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===========================================================================
-  // 3. PRODUCT QUICK VIEW & INFO MODAL (APPLE STORE STYLING)
+  // 3. PRODUCT QUICK VIEW (WITH STUDENT REVIEWS) & INFO MODAL
   // ===========================================================================
   const quickViewBackdrop = document.getElementById('quickViewBackdrop');
   const quickViewContent = document.getElementById('quickViewContent');
+
+  function getDefaultReviews(product) {
+    const cat = product.category || '';
+    if (cat === 'Năng suất') {
+      return [
+        { author: 'Minh Quân • 26TNT1', rating: 5, text: 'Dùng trong thư viện và phòng KTX ban đêm cực êm, không làm phiền bạn cùng phòng.', time: '2 ngày trước' },
+        { author: 'Thảo Vy • HCMUS', rating: 5, text: 'Giao nhanh tận KTX Khu A, áp mã .edu.vn giảm thêm 15% quá hời cho sinh viên.', time: '1 tuần trước' }
+      ];
+    }
+    if (cat === 'Tiện ích không gian') {
+      return [
+        { author: 'Gia Huy • KTX Khu B', rating: 5, text: 'Đặt gọn trên bàn KTX nhỏ mà không cần khoan đục, hoàn thiện chắc chắn.', time: '3 ngày trước' },
+        { author: 'Ngọc Hân • CS1 Nguyễn Văn Cừ', rating: 5, text: 'Đúng hình thật 100%, dùng học bài lâu đỡ mỏi cổ và mỏi mắt hơn hẳn.', time: '1 tuần trước' }
+      ];
+    }
+    return [
+      { author: 'Hoàng Phúc • HCMUS', rating: 5, text: 'Hàng chuẩn, giá mềm hơn mua lẻ ngoài nhà sách, đặt combo nhận ngay tại trường rất tiện.', time: '4 ngày trước' },
+      { author: 'Khánh Linh • KTX Khu A', rating: 5, text: 'Đóng gói kỹ, chất lượng ổn áp cho mùa ôn thi cuối kỳ.', time: '2 tuần trước' }
+    ];
+  }
+
+  function renderStarsText(score) {
+    const full = Math.max(1, Math.min(5, Math.round(score)));
+    return '★'.repeat(full) + '☆'.repeat(5 - full);
+  }
 
   function openQuickView(productId) {
     const p = CATALOG.find((item) => item.id === productId);
@@ -419,39 +446,70 @@ document.addEventListener('DOMContentLoaded', () => {
       )
       .join('');
 
+    const getMergedReviews = () => {
+      const userList = Array.isArray(persisted.productReviews?.[p.id]) ? persisted.productReviews[p.id] : [];
+      return [...userList, ...getDefaultReviews(p)];
+    };
+
+    const initialReviews = getMergedReviews();
+    const avgScore = (
+      initialReviews.reduce((s, r) => s + (Number(r.rating) || 5), 0) / Math.max(1, initialReviews.length)
+    ).toFixed(1);
+
     quickViewContent.innerHTML = `
       <div class="grid grid-cols-1 md:grid-cols-12">
-        <div class="md:col-span-6 bg-[#f5f5f7] aspect-square overflow-hidden relative flex items-center justify-center p-6 sm:p-8">
-          <img src="${escapeHTML(p.resolvedImage)}" alt="${escapeHTML(p.name)}" class="w-full h-full object-cover object-center rounded-2xl" />
+        <div class="md:col-span-5 bg-white aspect-square md:aspect-auto overflow-hidden relative flex items-center justify-center p-6 sm:p-8 border-b md:border-b-0 md:border-r border-black/[0.05]">
+          <img src="${escapeHTML(p.resolvedImage)}" alt="${escapeHTML(p.name)}" class="w-full h-full max-h-[340px] object-contain object-center" />
           <div class="absolute top-4 left-4 flex flex-wrap gap-1.5">
-            <span class="rounded-full bg-white/90 backdrop-blur-md text-[#1d1d1f] text-[11px] font-semibold px-3 py-1 shadow-sm">${escapeHTML(p.badge)}</span>
-            <span class="rounded-full bg-[#fff3eb] text-[#b64400] text-[11px] font-semibold px-2.5 py-1">-${p.discountPercent}%</span>
+            <span class="rounded-full bg-[#f5f5f7] text-[#1d1d1f] text-[11px] font-semibold px-3 py-1 border border-black/[0.06]">${escapeHTML(p.badge)}</span>
+            <span class="rounded-full bg-[#EBF4FF] text-[#0071e3] text-[11px] font-semibold px-2.5 py-1">-${p.discountPercent}%</span>
           </div>
         </div>
-        <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between bg-white">
+        <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between bg-white">
           <div>
-            <p class="text-xs font-semibold tracking-tight text-[#b64400] mb-1.5">
-              ${escapeHTML(p.category)} • ${escapeHTML(p.subCategory)}
-            </p>
+            <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5 pr-10">
+              <p class="text-xs font-semibold tracking-tight text-[#0071e3]">
+                ${escapeHTML(p.category)} • ${escapeHTML(p.subCategory)}
+              </p>
+              <span id="qvRatingBadge" class="inline-flex items-center gap-1 rounded-full bg-[#FEF9EC] text-[#B45309] px-2.5 py-0.5 text-[11.5px] font-semibold">
+                <span>★ ${avgScore}</span>
+                <span class="text-[#86868b] font-normal">(${initialReviews.length} đánh giá)</span>
+              </span>
+            </div>
             <h3 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#1d1d1f] leading-snug mb-3">${escapeHTML(p.name)}</h3>
             <div class="flex flex-wrap items-baseline gap-2.5 pb-4 mb-4 border-b border-[#d2d2d7]/60">
-              <span class="text-2xl font-semibold tracking-tight text-[#1d1d1f]">${formatVND(p.price)}</span>
-              <span class="text-sm text-[#86868b] line-through">${formatVND(p.originalPrice)}</span>
+              <span class="text-2xl font-semibold tracking-tight text-[#0071e3] tabular-nums">${formatVND(p.price)}</span>
+              <span class="text-sm text-[#86868b] line-through tabular-nums">${formatVND(p.originalPrice)}</span>
               <span class="rounded-full bg-[#e8f2ff] text-[#0071e3] text-[11px] font-medium px-3 py-0.5">
                 Giá SV .edu.vn: ~${formatVND(eduPrice)}
               </span>
             </div>
 
-            <p class="text-xs sm:text-[13px] font-medium text-[#1d1d1f] mb-3">${escapeHTML(p.specs)}</p>
+            <p class="text-xs sm:text-[13px] font-medium text-[#1d1d1f] mb-2.5">${escapeHTML(p.specs)}</p>
             ${
               highlightsHtml
-                ? `<ul class="space-y-2 text-xs sm:text-[13px] text-[#6e6e73] leading-relaxed mb-5">${highlightsHtml}</ul>`
+                ? `<ul class="space-y-1.5 text-xs sm:text-[13px] text-[#6e6e73] leading-relaxed mb-4">${highlightsHtml}</ul>`
                 : ''
             }
 
-            <div class="rounded-2xl bg-[#f5f5f7] p-3.5 text-xs text-[#6e6e73] space-y-1.5 mb-6">
-              <p><strong class="font-medium text-[#1d1d1f]">Tình trạng:</strong> <span class="text-[#0071e3] font-medium">${escapeHTML(p.stock || 'Còn hàng')}</span></p>
+            <div class="rounded-2xl bg-[#f5f5f7] p-3 text-xs text-[#6e6e73] space-y-1 mb-4">
+              <p><strong class="font-medium text-[#1d1d1f]">Tình trạng:</strong> <span class="text-[#047857] font-medium">${escapeHTML(p.stock || 'Còn hàng')}</span></p>
               <p><strong class="font-medium text-[#1d1d1f]">Bảo hành:</strong> ${escapeHTML(p.warranty || '1 đổi 1 trong 30 ngày')}</p>
+            </div>
+
+            <!-- Student Reviews & Demo Rating Form -->
+            <div class="border-t border-[#d2d2d7]/60 pt-3.5 mb-5">
+              <p class="text-[11.5px] font-semibold uppercase tracking-wide text-[#6e6e73] mb-2">Đánh giá từ sinh viên</p>
+              <div id="qvReviewsList" class="space-y-2 max-h-32 overflow-y-auto pr-1 mb-2.5"></div>
+              <form id="qvReviewForm" class="flex items-center gap-1.5">
+                <select id="qvReviewStars" aria-label="Chọn số sao" class="rounded-xl border border-[#d2d2d7] bg-[#f5f5f7] px-2 py-1.5 text-xs font-semibold text-[#B45309] focus:outline-none focus:border-[#0071e3]">
+                  <option value="5">5★</option>
+                  <option value="4">4★</option>
+                  <option value="3">3★</option>
+                </select>
+                <input id="qvReviewInput" type="text" required maxlength="140" placeholder="Viết nhận xét thử về sản phẩm..." class="flex-1 min-w-0 rounded-xl border border-[#d2d2d7] bg-[#f5f5f7] focus:bg-white focus:border-[#0071e3] px-3 py-1.5 text-xs text-[#1d1d1f] placeholder-[#86868b] focus:outline-none" />
+                <button type="submit" class="rounded-xl bg-[#1d1d1f] hover:bg-[#424245] text-white px-3 py-1.5 text-xs font-medium shrink-0 transition-colors">Gửi</button>
+              </form>
             </div>
           </div>
 
@@ -464,7 +522,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <button
               type="button"
               id="qvAddCartBtn"
-              class="as-pill-blue flex-1 rounded-full bg-[#0071e3] hover:bg-[#0077ed] active:bg-[#006edb] text-white text-sm font-medium py-3 px-6 shadow-sm transition-all"
+              class="ck-pill-blue flex-1 rounded-full bg-[#0071e3] hover:bg-[#0077ed] active:bg-[#006edb] text-white text-sm font-medium py-3 px-6 shadow-sm transition-all"
             >
               Thêm vào giỏ hàng
             </button>
@@ -472,6 +530,50 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
     `;
+
+    const renderReviewsList = () => {
+      const listEl = document.getElementById('qvReviewsList');
+      const badgeEl = document.getElementById('qvRatingBadge');
+      const all = getMergedReviews();
+      if (listEl) {
+        listEl.innerHTML = all
+          .map(
+            (r) => `
+              <div class="rounded-xl bg-[#f5f5f7] px-3 py-2 text-[11.5px]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-[#1d1d1f]">${escapeHTML(r.author)}</span>
+                  <span class="text-[#D97706] text-[11px] tracking-tight">${renderStarsText(r.rating)}</span>
+                </div>
+                <p class="text-[#424245] mt-0.5 leading-snug">${escapeHTML(r.text)}</p>
+              </div>
+            `
+          )
+          .join('');
+      }
+      if (badgeEl) {
+        const avg = (all.reduce((s, r) => s + (Number(r.rating) || 5), 0) / Math.max(1, all.length)).toFixed(1);
+        badgeEl.innerHTML = `<span>★ ${avg}</span><span class="text-[#86868b] font-normal">(${all.length} đánh giá)</span>`;
+      }
+    };
+    renderReviewsList();
+
+    document.getElementById('qvReviewForm')?.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const stars = Number(document.getElementById('qvReviewStars')?.value) || 5;
+      const input = document.getElementById('qvReviewInput');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+      const author = persisted.eduUser?.email
+        ? `${persisted.eduUser.email.split('@')[0]} • .edu.vn`
+        : 'Bạn sinh viên (Demo)';
+      if (!persisted.productReviews) persisted.productReviews = {};
+      if (!Array.isArray(persisted.productReviews[p.id])) persisted.productReviews[p.id] = [];
+      persisted.productReviews[p.id].unshift({ author, rating: stars, text, time: 'Vừa xong' });
+      saveState();
+      if (input) input.value = '';
+      renderReviewsList();
+      showToast('Đã đăng đánh giá thử của bạn!');
+    });
 
     let qty = 1;
     const qtyEl = document.getElementById('qvQtyVal');
@@ -510,7 +612,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p>• Mọi sinh viên sở hữu email trường đại học / cao đẳng (<strong class="text-[#1d1d1f] font-medium">@*.edu.vn</strong>) được kích hoạt mã <strong class="text-[#0071e3] font-semibold">EDU15VIP</strong> giảm 15% tối đa 150.000₫ không yêu cầu giá trị đơn tối thiểu.</p>
           <p>• Tân sinh viên chưa được cấp email trường có thể dùng mã <strong class="text-[#1d1d1f] font-semibold">SINHVIEN11</strong> giảm 15% cho đơn từ 199.000₫ hoặc xuất trình thẻ sinh viên khi nhận hàng tại sảnh KTX.</p>
           <div class="pt-2">
-            <a href="${resolveAsset('ma-giam-gia/')}" class="as-pill-blue inline-flex items-center justify-center rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium px-5 py-2.5 text-xs shadow-sm transition-all">
+            <a href="${resolveAsset('ma-giam-gia/')}" class="ck-pill-blue inline-flex items-center justify-center rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium px-5 py-2.5 text-xs shadow-sm transition-all">
               Đến trang xác thực .edu.vn
             </a>
           </div>
@@ -1052,6 +1154,14 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast('Đã gỡ mã giảm giá khỏi giỏ hàng.');
   });
 
+  document.getElementById('fillDemoCheckoutBtn')?.addEventListener('click', () => {
+    const nameInput = document.getElementById('cartCustomerName');
+    const phoneInput = document.getElementById('cartCustomerPhone');
+    if (nameInput) nameInput.value = 'Sinh viên HCMUS (Demo)';
+    if (phoneInput) phoneInput.value = '0901234567';
+    showToast('Đã điền nhanh thông tin mẫu (Chế độ thử).');
+  });
+
   document.getElementById('checkoutBtn')?.addEventListener('click', () => {
     if (!persisted.cart.length) return showToast('Giỏ hàng đang trống!');
     let subtotal = 0;
@@ -1108,7 +1218,12 @@ document.addEventListener('DOMContentLoaded', () => {
       return showToast('Vui lòng nhập số điện thoại hợp lệ (9–11 số)!');
     }
     const payMethod = document.querySelector('input[name="cartPaymentMethod"]:checked')?.value || 'COD';
-    const payLabel = payMethod === 'VietQR' ? 'Chuyển khoản VietQR (Mô phỏng)' : 'Thanh toán tiền mặt (COD)';
+    const payLabel =
+      payMethod === 'VietQR'
+        ? 'Chuyển khoản VietQR (Chế độ thử)'
+        : payMethod === 'MoMo'
+          ? 'Ví điện tử MoMo (Chế độ thử)'
+          : 'Tiền mặt khi nhận hàng — COD (Chế độ thử)';
 
     const addressInput = document.getElementById('cartDeliveryInput');
     const selectedKey = (addressInput?.value || 'khtn').trim();
@@ -1149,14 +1264,17 @@ document.addEventListener('DOMContentLoaded', () => {
     Motion.closeDrawer(cartBackdrop, null, 'right');
 
     openInfoModal(
-      'Xác nhận đơn hàng',
+      'Xác nhận đơn hàng (Chế độ thử)',
       `Đặt hàng thành công • ${orderId}`,
       `
         <div class="space-y-3 text-sm text-[#6e6e73] leading-relaxed">
-          <p>Cảm ơn bạn! Đơn hàng <strong class="text-[#0071e3] font-semibold">${escapeHTML(orderId)}</strong> trị giá <strong class="text-[#1d1d1f] font-semibold">${formatVND(finalTotal)}</strong> đã được chuyển đến <strong class="text-[#1d1d1f] font-medium">${escapeHTML(point.shortName)}</strong>.</p>
+          <div class="rounded-2xl bg-[#EBF4FF] border border-[#0071e3]/20 px-3.5 py-2.5 text-xs text-[#005BB5]">
+            <strong class="font-semibold">Đơn hàng mô phỏng đồ án:</strong> Không phát sinh thanh toán thật và không lưu dữ liệu cá nhân lên máy chủ.
+          </div>
+          <p>Cảm ơn bạn! Đơn hàng <strong class="text-[#0071e3] font-semibold">${escapeHTML(orderId)}</strong> trị giá <strong class="text-[#1d1d1f] font-semibold">${formatVND(finalTotal)}</strong> (${escapeHTML(payLabel)}) đã được ghi nhận tại <strong class="text-[#1d1d1f] font-medium">${escapeHTML(point.shortName)}</strong>.</p>
           <p><strong class="text-[#1d1d1f] font-medium">Điểm nhận hàng:</strong> ${escapeHTML(dest)}</p>
-          <div class="pt-3">
-            <a href="${resolveAsset('tra-cuu/')}?order=${encodeURIComponent(orderId)}" class="as-pill-blue inline-flex items-center justify-center w-full text-center rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-sm font-medium py-3.5 px-6 shadow-sm transition-all">
+          <div class="pt-2">
+            <a href="${resolveAsset('tra-cuu/')}?order=${encodeURIComponent(orderId)}" class="ck-pill-blue inline-flex items-center justify-center w-full text-center rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-sm font-medium py-3.5 px-6 shadow-sm transition-all">
               Theo dõi tiến độ đơn ${escapeHTML(orderId)}
             </a>
           </div>
@@ -1204,7 +1322,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === mobileNavBackdrop) Motion.closeDrawer(mobileNavBackdrop, null, 'left');
   });
 
-  // Global Escape Key Handler (Apple Search Curtain + Modals + Drawers)
+  // Global Escape Key Handler (Search Curtain + Modals + Drawers)
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeSearchCurtain();
@@ -1263,7 +1381,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const email = (document.getElementById('eduEmailInput')?.value || '').trim();
     const school = document.getElementById('eduSchoolSelect')?.value || '';
     if (!email.toLowerCase().includes('.edu')) {
-      showToast('Vui lòng nhập email có đuôi .edu.vn (VD: mssv@hcmut.edu.vn) để xác thực!');
+      showToast('Vui lòng nhập email có đuôi .edu.vn (VD: mssv@student.hcmus.edu.vn) để xác thực!');
       return;
     }
     persisted.eduUser = { email, school, verified: true };
@@ -1309,41 +1427,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===========================================================================
-  // 7. SUBPAGE: /GOC-HOC-TAP/ (LOOKBOOK FILTER & HOTSPOT HOVER)
+  // 7. SUBPAGE: /CONG-CU/ (POMODORO, WEB AUDIO WHITE NOISE, EXAM & DEADLINE)
   // ===========================================================================
-  document.getElementById('lookbookFilterBar')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-lookbook-filter]');
-    if (!btn) return;
-    const group = btn.dataset.lookbookFilter;
-    document.querySelectorAll('#lookbookFilterBar [data-lookbook-filter]').forEach((b) => {
-      b.className =
-        b === btn
-          ? 'rounded-full px-4 py-2 text-xs font-medium bg-[#1d1d1f] text-white shadow-sm transition-all'
-          : 'rounded-full px-4 py-2 text-xs font-medium bg-white border border-[#d2d2d7]/80 text-[#1d1d1f] hover:border-[#86868b] transition-all';
-    });
-    const shownLookbooks = [];
-    document.querySelectorAll('.lookbook-card').forEach((card) => {
-      const show = group === 'all' || card.dataset.lookbookGroup === group;
-      card.classList.toggle('hidden', !show);
-      if (show) shownLookbooks.push(card);
-    });
-    Motion.staggerReveal(shownLookbooks, { y: 18, duration: 0.42, stagger: 0.06 });
-  });
-
-  document.querySelectorAll('[data-hotspot-pin]').forEach((pin) => {
-    const targetId = pin.dataset.hotspotPin;
-    pin.addEventListener('mouseenter', () => {
-      document.getElementById(targetId)?.classList.add('bg-[#e8f2ff]', 'ring-1', 'ring-[#0071e3]/40');
-    });
-    pin.addEventListener('mouseleave', () => {
-      document.getElementById(targetId)?.classList.remove('bg-[#e8f2ff]', 'ring-1', 'ring-[#0071e3]/40');
-    });
-  });
-
-  // ===========================================================================
-  // 8. SUBPAGE: /CONG-CU/ (POMODORO, WEB AUDIO WHITE NOISE & GPA CALCULATOR)
-  // ===========================================================================
-  // 8A. Pomodoro Timer
+  // 7A. Pomodoro Timer
   const pomoClockEl = document.getElementById('pomoClockDisplay');
   if (pomoClockEl) {
     let totalSecs = 25 * 60;
@@ -1950,7 +2036,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===========================================================================
-  // 9. SUBPAGE: /TRA-CUU/ (APPLE ORDER STATUS & APPLECARE+ 1-FOR-1 WARRANTY)
+  // 8. SUBPAGE: /TRA-CUU/ (ORDER STATUS & 1-FOR-1 WARRANTY)
   // ===========================================================================
   const orderResultEl = document.getElementById('orderLookupResult');
   if (orderResultEl) {
@@ -2244,7 +2330,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCart();
 
   // L07: Sync opaque search curtain backdrop visibility
-  const searchCurtainEl = document.getElementById('appleSearchCurtain');
+  const searchCurtainEl = document.getElementById('ckSearchCurtain');
   const searchBackdropEl = document.getElementById('searchCurtainBackdrop');
   if (searchCurtainEl && searchBackdropEl) {
     const syncBackdrop = () => {

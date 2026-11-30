@@ -1,64 +1,377 @@
-<!-- CAMPUSKIT FEATURED PRODUCTS SHELF ("SẢN PHẨM NỔI BẬT") -->
-<section id="category-section" class="py-6 sm:py-8">
-  <!-- Shelf Header + Circular Apple Paddles -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 flex items-end justify-between gap-4">
-    <h2 class="as-shelf-title">
-      <span>Sản phẩm nổi bật.</span> <span class="as-title-muted">Những món đồ bàn học được sinh viên chọn mua nhiều nhất.</span>
-    </h2>
-    <div class="flex items-center gap-2 shrink-0">
-      <button type="button" class="as-paddle-btn text-xl leading-none" data-shelf-prev="latestShelf" aria-label="Trước" disabled>‹</button>
-      <button type="button" class="as-paddle-btn text-xl leading-none" data-shelf-next="latestShelf" aria-label="Tiếp">›</button>
-    </div>
-  </div>
+<!-- CAMPUSKIT HOMEPAGE: 4 FULL-BLEED CATEGORY CAMPAIGN BLOCKS (100vw SPOTLIGHT BANNER + 4 3D FLASHCARDS EACH, MOBILE-FIRST) -->
+{{- $campaigns := slice
+  (dict
+    "catKey" "Tiện ích không gian"
+    "catQuery" "san-pham/?cat=Tiện%20ích%20không%20gian"
+    "title" "Tiện ích góc học tập."
+    "subtitle" "Nâng tầm góc nhìn, bảo vệ mắt và giải phóng mặt bàn KTX không cần khoan tường."
+    "heroId" "prod-1"
+    "subIds" (slice "prod-14" "prod-22" "prod-4" "prod-7")
+    "reverse" false
+    "dark" false
+    "bannerBg" "bg-gradient-to-r from-[#E3F6ED] via-[#EFFBF5] to-[#D4EFE1] border-y border-[#059669]/15"
+    "glowPrimary" "bg-[#059669]/15"
+    "glowSecondary" "bg-[#10B981]/12"
+    "badgeBg" "bg-[#047857] text-white"
+    "priceColor" "text-[#047857]"
+    "pillTint" "bg-[#ECFDF5] text-[#047857]"
+    "accentBtn" "bg-[#047857] hover:bg-[#065F46] text-white"
+    "outlineBtn" "border-[#047857]/30 text-[#047857] hover:bg-[#047857] hover:text-white"
+    "eyebrowText" "text-[#047857]"
+  )
+  (dict
+    "catKey" "Năng suất"
+    "catQuery" "san-pham/?cat=Năng%20suất"
+    "title" "Thiết bị học tập."
+    "subtitle" "Bàn phím cơ êm, chuột không tiếng click và tai nghe chống ồn cho giờ tự học sâu."
+    "heroId" "prod-16"
+    "subIds" (slice "prod-2" "prod-5" "prod-33" "prod-20")
+    "reverse" true
+    "dark" true
+    "bannerBg" "bg-gradient-to-r from-[#0B172B] via-[#122544] to-[#1A335C] border-y border-white/[0.08]"
+    "glowPrimary" "bg-[#0071E3]/30"
+    "glowSecondary" "bg-[#38BDF8]/18"
+    "badgeBg" "bg-[#0071E3] text-white"
+    "priceColor" "text-[#38BDF8]"
+    "cardPriceColor" "text-[#5E5A99]"
+    "pillTint" "bg-[#F5F4FB] text-[#4E4A84]"
+    "accentBtn" "bg-[#0071E3] hover:bg-[#1A84F0] text-white"
+    "outlineBtn" "border-white/25 text-white hover:bg-white hover:text-[#1d1d1f]"
+    "eyebrowText" "text-sky-300"
+  )
+  (dict
+    "catKey" "Workspace"
+    "catQuery" "san-pham/?cat=Workspace"
+    "title" "Văn phòng phẩm & Ôn thi."
+    "subtitle" "Máy tính phòng thi chuẩn Bộ GD&ĐT, sổ vở tối giản, flashcard và balo chống nước."
+    "heroId" "prod-37"
+    "subIds" (slice "prod-3" "prod-10" "prod-8" "prod-38")
+    "reverse" false
+    "dark" false
+    "bannerBg" "bg-gradient-to-r from-[#E5F0FF] via-[#EFF6FF] to-[#D7E8FF] border-y border-[#0071E3]/15"
+    "glowPrimary" "bg-[#0071E3]/15"
+    "glowSecondary" "bg-[#38BDF8]/15"
+    "badgeBg" "bg-[#0071E3] text-white"
+    "priceColor" "text-[#0071E3]"
+    "pillTint" "bg-[#EBF4FF] text-[#005BB5]"
+    "accentBtn" "bg-[#0071E3] hover:bg-[#0077ED] text-white"
+    "outlineBtn" "border-[#0071E3]/30 text-[#005BB5] hover:bg-[#0071E3] hover:text-white"
+    "eyebrowText" "text-[#0071E3]"
+  )
+  (dict
+    "catKey" "Stationery"
+    "catQuery" "san-pham/?cat=Stationery"
+    "title" "Dụng cụ viết."
+    "subtitle" "Bút gel nhanh khô không lem, bút chì 2B tô trắc nghiệm và bút dạ quang 2 đầu."
+    "heroId" "prod-11"
+    "subIds" (slice "prod-13" "prod-23" "prod-26" "prod-27")
+    "reverse" true
+    "dark" false
+    "bannerBg" "bg-gradient-to-r from-[#F9EBE0] via-[#FCF4EC] to-[#F1DDCA] border-y border-[#C26A3D]/18"
+    "glowPrimary" "bg-[#C26A3D]/16"
+    "glowSecondary" "bg-[#D97745]/12"
+    "badgeBg" "bg-[#B8633A] text-white"
+    "priceColor" "text-[#A6542D]"
+    "pillTint" "bg-[#FCF6F0] text-[#9A4D28]"
+    "accentBtn" "bg-[#B8633A] hover:bg-[#9E502C] text-white"
+    "outlineBtn" "border-[#B8633A]/30 text-[#9A4D28] hover:bg-[#B8633A] hover:text-white"
+    "eyebrowText" "text-[#A6542D]"
+  )
+-}}
 
-  <!-- Horizontal Featured Product Card Shelf -->
-  {{- $featuredCards := slice
-    (dict "id" "prod-1"  "bg" "bg-[#DCEBFB]" "text" "text-[#1d1d1f]" "sub" "text-[#1d1d1f]/80" "eyebrow" "text-[#415872]" "imgBg" "bg-white" "btn" "bg-[#1d1d1f] hover:bg-[#0071e3] text-white" "fit" "object-cover")
-    (dict "id" "prod-16" "bg" "bg-[#1D1D1F]" "text" "text-white"     "sub" "text-white/80"     "eyebrow" "text-amber-300"  "imgBg" "bg-white" "btn" "bg-white hover:bg-[#0071e3] text-[#1d1d1f] hover:text-white" "fit" "object-cover")
-    (dict "id" "prod-5"  "bg" "bg-[#FBE2EB]" "text" "text-[#1d1d1f]" "sub" "text-[#1d1d1f]/80" "eyebrow" "text-[#7e3752]" "imgBg" "bg-white" "btn" "bg-[#1d1d1f] hover:bg-[#0071e3] text-white" "fit" "object-cover")
-    (dict "id" "prod-4"  "bg" "bg-[#E8E2F9]" "text" "text-[#1d1d1f]" "sub" "text-[#1d1d1f]/80" "eyebrow" "text-[#52437a]" "imgBg" "bg-white" "btn" "bg-[#1d1d1f] hover:bg-[#0071e3] text-white" "fit" "object-cover")
-    (dict "id" "prod-38" "bg" "bg-[#E1F3EC]" "text" "text-[#1d1d1f]" "sub" "text-[#1d1d1f]/80" "eyebrow" "text-[#2d624f]" "imgBg" "bg-white" "btn" "bg-[#1d1d1f] hover:bg-[#0071e3] text-white" "fit" "object-cover")
-    (dict "id" "prod-3"  "bg" "bg-[#F6EFE6]" "text" "text-[#1d1d1f]" "sub" "text-[#1d1d1f]/80" "eyebrow" "text-[#7a5230]" "imgBg" "bg-white" "btn" "bg-[#1d1d1f] hover:bg-[#0071e3] text-white" "fit" "object-cover")
-  -}}
+<section id="featured-products" class="py-2 sm:py-4 space-y-12 sm:space-y-16" aria-label="Sản phẩm nổi bật theo danh mục">
+  {{- range $cIdx, $camp := $campaigns }}
+    {{- $heroProd := index (where hugo.Data.products "id" $camp.heroId) 0 -}}
+    {{- $cardPriceCls := $camp.cardPriceColor | default $camp.priceColor -}}
 
-  <div data-shelf-track="latestShelf" class="as-shelf-track max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    {{- range $card := $featuredCards }}
-      {{- $matches := where hugo.Data.products "id" $card.id }}
-      {{- with index $matches 0 }}
-      <article
-        data-quick-view="{{ .id }}"
-        class="shrink-0 w-[310px] sm:w-[380px] h-[460px] snap-start as-card-hero {{ $card.bg }} {{ $card.text }} overflow-hidden relative flex flex-col justify-between p-7 group cursor-pointer"
-      >
-        <div class="relative z-10">
-          <p class="as-eyebrow {{ $card.eyebrow }} mb-1.5">{{ .badge | default "NỔI BẬT" }}</p>
-          <h3 class="text-[20px] sm:text-[22px] font-semibold tracking-[-0.018em] leading-[1.2] line-clamp-2 {{ $card.text }}">
-            {{ .name }}
-          </h3>
-          <p class="text-[13px] sm:text-[13.5px] font-normal {{ $card.sub }} leading-relaxed mt-2 line-clamp-2">
-            {{ .specs }} • <strong class="font-semibold">{{ lang.FormatNumber 0 .price }}₫</strong>
-          </p>
-        </div>
-
-        <div class="relative mt-4 w-full h-[228px] rounded-2xl overflow-hidden {{ $card.imgBg }} shadow-[0_8px_20px_rgba(0,0,0,0.06)]">
-          <img
-            src="{{ strings.TrimPrefix "/" .image | relURL }}"
-            alt="{{ .name }}"
-            loading="lazy"
-            class="w-full h-full {{ $card.fit }} object-center group-hover:scale-105 transition-transform duration-500"
-          />
-        </div>
-
-        <button
-          type="button"
-          data-add-cart="{{ .id }}"
-          aria-label="Thêm {{ .name }} vào giỏ hàng"
-          title="Thêm nhanh vào giỏ"
-          class="absolute bottom-9 right-9 z-20 w-9 h-9 rounded-full {{ $card.btn }} flex items-center justify-center text-xl leading-none shadow-md transition-all"
+    <div>
+      <!-- Category Section Heading -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 mb-4 sm:mb-5">
+        <h2 class="ck-shelf-title">
+          <span>{{ $camp.title }}</span>
+          <span class="ck-title-muted">{{ $camp.subtitle }}</span>
+        </h2>
+        <a
+          href="{{ $camp.catQuery | relURL }}"
+          class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-[#0066cc] hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto"
         >
-          +
-        </button>
+          <span>Xem tất cả nhóm này</span>
+          <span aria-hidden="true">›</span>
+        </a>
+      </div>
+
+      <!-- 1. FULL-BLEED 100vw SPOTLIGHT HERO BANNER (ZIG-ZAG ON DESKTOP, IMAGE-TOP ON MOBILE) -->
+      {{- if $heroProd }}
+      <article class="relative w-full overflow-hidden {{ $camp.bannerBg }}">
+        <!-- Subtle Ambient Studio Glows & Micro-Grid -->
+        <div class="pointer-events-none absolute -top-24 {{ if $camp.reverse }}right-[-60px]{{ else }}left-[-60px]{{ end }} w-[380px] h-[380px] rounded-full {{ $camp.glowPrimary }} blur-[100px]" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-28 {{ if $camp.reverse }}left-1/4{{ else }}right-1/4{{ end }} w-[320px] h-[320px] rounded-full {{ $camp.glowSecondary }} blur-[95px]" aria-hidden="true"></div>
+        {{- if $camp.dark }}
+        <div class="pointer-events-none absolute inset-0 opacity-[0.06]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;" aria-hidden="true"></div>
+        {{- else }}
+        <div class="pointer-events-none absolute inset-0 opacity-[0.035]" style="background-image: radial-gradient(#1d1d1f 1px, transparent 1px); background-size: 26px 26px;" aria-hidden="true"></div>
+        {{- end }}
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 lg:py-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+
+            <!-- Product Real Packshot Stage (Always first on Mobile; zig-zag on Desktop) -->
+            <div class="lg:col-span-5 order-1 {{ if $camp.reverse }}lg:order-1{{ else }}lg:order-2{{ end }}">
+              <div
+                data-quick-view="{{ $heroProd.id }}"
+                class="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[5/4] max-h-[260px] sm:max-h-[300px] lg:max-h-[340px] w-full rounded-[22px] sm:rounded-[26px] bg-white shadow-[0_20px_48px_rgba(0,0,0,0.12)] border border-black/[0.04] p-5 sm:p-6 lg:p-7 flex items-center justify-center overflow-hidden cursor-pointer group"
+              >
+                <span class="absolute top-3.5 left-3.5 z-10 rounded-full {{ $camp.badgeBg }} px-3 py-1 text-[10.5px] font-semibold tracking-wide shadow-sm">
+                  ƯU ĐÃI -{{ $heroProd.discountPercent }}%
+                </span>
+                <img
+                  src="{{ strings.TrimPrefix "/" $heroProd.image | relURL }}"
+                  alt="{{ $heroProd.name }}"
+                  loading="lazy"
+                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            </div>
+
+            <!-- Editorial Copy, Harmonized Sale Price & CTAs -->
+            <div class="lg:col-span-7 order-2 {{ if $camp.reverse }}lg:order-2{{ else }}lg:order-1{{ end }} space-y-3.5 sm:space-y-4">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="inline-flex items-center rounded-full {{ $camp.badgeBg }} px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.06em]">
+                  Sản phẩm chủ lực • {{ $heroProd.badge | default "Nổi bật" }}
+                </span>
+                <span class="text-xs font-medium {{ if $camp.dark }}text-white/70{{ else }}text-[#6e6e73]{{ end }}">
+                  {{ $heroProd.subCategory }}
+                </span>
+              </div>
+
+              <div>
+                <h3
+                  data-quick-view="{{ $heroProd.id }}"
+                  class="text-2xl sm:text-3xl lg:text-[38px] font-semibold tracking-[-0.028em] leading-[1.14] cursor-pointer hover:opacity-85 transition-opacity {{ if $camp.dark }}text-white{{ else }}text-[#1d1d1f]{{ end }}"
+                >
+                  {{ $heroProd.name }}
+                </h3>
+                <p class="text-[13.5px] sm:text-[15px] leading-relaxed mt-2.5 line-clamp-2 max-w-2xl {{ if $camp.dark }}text-white/75{{ else }}text-[#424245]{{ end }}">
+                  {{ $heroProd.specs }}
+                </p>
+              </div>
+
+              <!-- Key Highlights (sm+) -->
+              {{- if $heroProd.highlights }}
+              <ul class="hidden sm:flex flex-wrap gap-x-6 gap-y-2 text-[12.5px] {{ if $camp.dark }}text-white/80{{ else }}text-[#424245]{{ end }}">
+                {{- range first 2 $heroProd.highlights }}
+                <li class="inline-flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full shrink-0 {{ if $camp.dark }}bg-sky-300{{ else }}bg-[#1d1d1f]/40{{ end }}"></span>
+                  <span class="line-clamp-1">{{ . }}</span>
+                </li>
+                {{- end }}
+              </ul>
+              {{- end }}
+
+              <!-- Harmonized Sale Price Block -->
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-1">
+                <span class="text-[28px] sm:text-[34px] font-semibold tracking-[-0.025em] tabular-nums {{ $camp.priceColor }}">
+                  {{ lang.FormatNumber 0 $heroProd.price }}₫
+                </span>
+                <span class="text-sm sm:text-base line-through tabular-nums {{ if $camp.dark }}text-white/45{{ else }}text-[#86868b]{{ end }}">
+                  {{ lang.FormatNumber 0 $heroProd.originalPrice }}₫
+                </span>
+                <span class="text-xs font-medium {{ if $camp.dark }}text-sky-300{{ else }}{{ $camp.eyebrowText }}{{ end }}">
+                  • Giảm thêm 15% với email .edu.vn
+                </span>
+              </div>
+
+              <!-- Mobile-Friendly Action Buttons -->
+              <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1.5">
+                <button
+                  type="button"
+                  data-add-cart="{{ $heroProd.id }}"
+                  class="flex-1 sm:flex-none rounded-full {{ $camp.accentBtn }} h-[44px] px-7 text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                >
+                  <span>+ Thêm vào giỏ</span>
+                </button>
+                <button
+                  type="button"
+                  data-quick-view="{{ $heroProd.id }}"
+                  class="flex-1 sm:flex-none rounded-full border {{ $camp.outlineBtn }} h-[44px] px-6 text-[13.5px] font-medium inline-flex items-center justify-center gap-1 transition-colors"
+                >
+                  <span>Xem chi tiết</span>
+                  <span aria-hidden="true">›</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
       </article>
       {{- end }}
-    {{- end }}
+
+      <!-- 2. FOUR SUPPORTING 3D FLASHCARDS (HORIZONTAL SWIPE ON MOBILE, 4-COLUMN GRID ON DESKTOP) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5 sm:mt-6">
+        <div class="flex items-center justify-between lg:hidden mb-2 px-0.5">
+          <span class="text-[11px] font-medium text-[#6e6e73]">Gợi ý cùng nhóm • Vuốt ngang để xem thêm</span>
+          <span class="text-[11px] text-[#86868b]">← →</span>
+        </div>
+
+        <div class="flex gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible">
+          {{- range $pid := $camp.subIds }}
+            {{- $product := index (where hugo.Data.products "id" $pid) 0 -}}
+            {{- if $product }}
+            <article
+              class="product-card ck-flashcard ck-card group shrink-0 snap-start w-[76vw] max-w-[272px] lg:w-auto lg:max-w-none"
+              data-id="{{ $product.id }}"
+            >
+              <div class="ck-flashcard-inner">
+                <!-- FRONT FACE -->
+                <div class="ck-flashcard-face ck-flashcard-front p-4 sm:p-5">
+                  <div>
+                    <!-- Top Row: subCategory + Flip Button -->
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="text-[11px] font-medium text-[#6e6e73] truncate">
+                        {{ $product.subCategory }}
+                      </span>
+                      <button
+                        type="button"
+                        data-flip-card
+                        class="shrink-0 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] px-2.5 py-1 text-[11px] font-medium transition-colors"
+                      >
+                        Lật <svg class="w-3 h-3 inline-block shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"/></svg>
+                      </button>
+                    </div>
+
+                    <!-- Clean White Square Packshot -->
+                    <div
+                      class="relative aspect-square w-full rounded-2xl bg-white border border-black/[0.04] overflow-hidden cursor-pointer mb-3.5 p-2 flex items-center justify-center"
+                      data-flip-card
+                      title="Chạm để lật xem thông số mặt sau"
+                    >
+                      <img
+                        src="{{ strings.TrimPrefix "/" $product.image | relURL }}"
+                        alt="{{ $product.name }}"
+                        loading="lazy"
+                        class="w-full h-full object-contain ck-card-img"
+                      />
+                    </div>
+
+                    <!-- Title & Harmonized Sale Price -->
+                    <div>
+                      <div class="flex items-center gap-1.5 mb-1.5 flex-wrap">
+                        <span class="rounded-full {{ $camp.pillTint }} px-2 py-0.5 text-[10px] font-semibold">
+                          -{{ $product.discountPercent }}%
+                        </span>
+                        <span class="text-[10.5px] font-medium text-[#6e6e73] truncate">
+                          {{ $product.badge }}
+                        </span>
+                      </div>
+                      <h3
+                        class="text-[14.5px] sm:text-[15px] font-semibold text-[#1d1d1f] leading-[1.32] tracking-[-0.01em] line-clamp-2 min-h-[39px] hover:text-[#0066cc] transition-colors cursor-pointer"
+                        data-quick-view="{{ $product.id }}"
+                      >
+                        {{ $product.name }}
+                      </h3>
+                      <div class="mt-2.5 pt-2.5 border-t border-black/[0.05]">
+                        <div class="flex items-baseline gap-2 flex-wrap">
+                          <span class="text-[15.5px] font-semibold tabular-nums {{ $cardPriceCls }}">
+                            {{ lang.FormatNumber 0 $product.price }}₫
+                          </span>
+                          <span class="text-xs text-[#86868b] line-through tabular-nums">
+                            {{ lang.FormatNumber 0 $product.originalPrice }}₫
+                          </span>
+                        </div>
+                        <p class="text-[11px] text-[#6e6e73] mt-0.5">
+                          Ưu đãi sinh viên • Giảm thêm 15% .edu.vn
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- CTA Row -->
+                  <div class="mt-3.5 flex items-center gap-2">
+                    <button
+                      type="button"
+                      data-add-cart="{{ $product.id }}"
+                      class="ck-pill-blue flex-1 h-[38px] px-3.5 text-[12.5px] inline-flex items-center justify-center"
+                    >
+                      + Giỏ
+                    </button>
+                    <button
+                      type="button"
+                      data-quick-view="{{ $product.id }}"
+                      class="ck-pill-outline shrink-0 justify-center !px-4"
+                    >
+                      Xem
+                    </button>
+                  </div>
+                </div>
+
+                <!-- BACK FACE: 3D FLASHCARD SPEC SHEET -->
+                <div class="ck-flashcard-face ck-flashcard-back p-4 sm:p-5">
+                  <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-black/[0.06]">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73] truncate">
+                      {{ $product.subCategory }}
+                    </span>
+                    <button
+                      type="button"
+                      data-flip-card
+                      class="shrink-0 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] px-2.5 py-1 text-[11px] font-medium transition-colors"
+                    >
+                      ↺ Lật lại
+                    </button>
+                  </div>
+
+                  <div class="my-2.5 flex-1 overflow-y-auto no-scrollbar space-y-2.5">
+                    <div>
+                      <h4 class="text-[13.5px] font-semibold text-[#1d1d1f] leading-snug">{{ $product.name }}</h4>
+                      <p class="text-[11px] text-[#6e6e73] mt-1 leading-relaxed">{{ $product.specs }}</p>
+                    </div>
+
+                    <ul class="space-y-1.5 text-[11.5px] text-[#1d1d1f] leading-[1.4]">
+                      {{ range $product.highlights }}
+                      <li class="flex items-start gap-2">
+                        <span class="w-4 h-4 rounded-full bg-[#0071e3]/12 text-[#0071e3] flex items-center justify-center shrink-0 mt-0.5">
+                          <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                        </span>
+                        <span>{{ . }}</span>
+                      </li>
+                      {{ end }}
+                    </ul>
+
+                    <div class="rounded-2xl bg-[#f5f5f7] px-3 py-2">
+                      <span class="text-[10px] font-medium text-[#6e6e73] block">Chế độ bảo hành</span>
+                      <span class="text-[11px] font-semibold text-[#1d1d1f] mt-0.5 block">{{ $product.warranty | default "1 đổi 1 trong 30 ngày" }}</span>
+                    </div>
+                  </div>
+
+                  <div class="pt-2.5 border-t border-black/[0.06] flex items-center justify-between gap-2">
+                    <span class="text-[14px] font-semibold tabular-nums {{ $cardPriceCls }}">{{ lang.FormatNumber 0 $product.price }}₫</span>
+                    <button
+                      type="button"
+                      data-add-cart="{{ $product.id }}"
+                      class="ck-pill-blue h-[36px] px-4 text-xs inline-flex items-center justify-center shrink-0"
+                    >
+                      + Thêm giỏ
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+            {{- end }}
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  {{- end }}
+
+  <!-- Full Catalog CTA Strip -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+    <div class="rounded-[24px] bg-white border border-black/[0.05] shadow-[2px_4px_14px_rgba(0,0,0,0.04)] px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs sm:text-[13.5px] text-[#6e6e73] text-center sm:text-left">
+        Muốn lọc theo khoảng giá hoặc so sánh trọn bộ <strong class="font-semibold text-[#1d1d1f]">{{ len hugo.Data.products }} sản phẩm CampusKit</strong>?
+      </p>
+      <a href="{{ "san-pham/" | relURL }}" class="ck-pill-blue h-[40px] px-6 text-[13px] inline-flex items-center justify-center gap-1.5 shrink-0 shadow-sm">
+        <span>Mở danh mục {{ len hugo.Data.products }} sản phẩm</span>
+        <span aria-hidden="true">›</span>
+      </a>
+    </div>
   </div>
 </section>

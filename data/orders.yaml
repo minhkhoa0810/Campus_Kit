@@ -2,7 +2,7 @@ orders:
   - id: "CK-2611-8801"
     customer: "Nguyễn Minh Khoa"
     phone: "0901234567"
-    email: "khoa.nguyen@hcmut.edu.vn"
+    email: "khoa.nguyen@student.hcmus.edu.vn"
     createdAt: "18/11/2026 • 03:45"
     eta: "Dự kiến giao trước 09:30 hôm nay (Giao nhanh KTX 2H)"
     address: "Ký túc xá Khu B – ĐHQG-HCM (Đường Mạc Đĩnh Chi, Khu phố Tân Hòa, Phường Đông Hòa, TP. Hồ Chí Minh)"
@@ -16,7 +16,7 @@ orders:
       - name: "Bàn Phím Cơ Không Dây 75% CampusKey Navy Edition"
         qty: 1
         price: 790000
-      - name: "Combo Sổ Tay Còng B5 Muji-Style & Bộ 8 Bút Dạ Quang Pastel"
+      - name: "Combo Sổ Tay Còng B5 Tối Giản & Bộ 8 Bút Dạ Quang Pastel"
         qty: 1
         price: 145000
       - name: "Bộ 6 Bút Gel Đen 0.5mm SmoothInk Nhanh Khô"
@@ -120,7 +120,7 @@ warranties:
   - serial: "SN-CKKEY-9921"
     orderId: "CK-2611-8801"
     phone: "0901234567"
-    email: "khoa.nguyen@hcmut.edu.vn"
+    email: "khoa.nguyen@student.hcmus.edu.vn"
     productName: "Bàn Phím Cơ Không Dây 75% CampusKey Navy Edition"
     activatedDate: "18/11/2026"
     oneToOneUntil: "18/12/2026"

@@ -8,7 +8,7 @@ disableKinds = ["taxonomy", "term"]
   brandName = "CampusKit"
   brandSub = "Minimal Study Gear"
   slogan = "Đủ Đồ Dùng, Vào Học Là Chiến!"
-  description = "Bộ sưu tập dụng cụ học tập và thiết bị bàn học tối giản chuẩn Nhật Bản. Tối ưu diện tích bàn học ký túc xá, tăng sự tập trung cho mùa thi cuối kỳ."
+  description = "Bộ sưu tập dụng cụ học tập và thiết bị bàn học tối giản giá sinh viên. Tối ưu diện tích bàn học ký túc xá, tăng sự tập trung cho mùa thi cuối kỳ."
   promoCode = "SINHVIEN11"
   promoBanner = "MIỄN PHÍ VẬN CHUYỂN KÝ TÚC XÁ CHO ĐƠN TỪ 199.000₫ — NHẬP MÃ SINHVIEN11 GIẢM THÊM 15%"
   address = "227 Nguyễn Văn Cừ, Phường Chợ Quán, TP. Hồ Chí Minh (CS1 – ĐH Khoa học Tự nhiên)"
@@ -19,7 +19,6 @@ disableKinds = ["taxonomy", "term"]
     collectionTag = "WINTER EXAM COLLECTION • 2026"
     badge = "CAMPUS SPECIAL"
     badgeSub = "Dành riêng cho Sinh viên"
-    bannerImage = "/images/hero-banner.jpg"
     countdownTitle = "Ưu đãi tháng 11 - Săn sale đón kỳ thi"
     discountUpTo = "Lên đến 35%"
 

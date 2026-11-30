@@ -29,7 +29,7 @@
             ink: '#1D1D1F',
             ash: '#F5F5F7',
             line: '#D2D2D7',
-            apple: {
+            brand: {
               blue: '#0071E3',
               blueHover: '#0077ED',
               ink: '#1D1D1F',
@@ -71,22 +71,50 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* =========================================================================
-       APPLE STORE DESIGN SYSTEM — TYPOGRAPHY, SHELVES, PILLS & CARDS
+       CampusKit Design System — TYPOGRAPHY, SHELVES, PILLS & CARDS
        ========================================================================= */
-    .as-shelf-title {
-      font-size: clamp(1.45rem, 2.4vw, 1.75rem);
+    .ck-shelf-title {
+      font-size: clamp(1.65rem, 2.5vw, 2rem);
       line-height: 1.22;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.022em;
       color: #1D1D1F;
     }
 
-    .as-title-muted {
+    main .ck-shelf-title > .ck-title-muted,
+    main .ck-shelf-title > span[class*="6e6e73"] {
+      display: block;
+      margin-top: 0.25rem;
       color: #6E6E73;
-      font-weight: 600;
+      font-size: 0.64em;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.38;
     }
 
-    .as-eyebrow {
+    main h1 > span[class*="6e6e73"],
+    main h1 > span[class*="a1a1a6"] {
+      display: block;
+      margin-top: 0.2em;
+      font-size: 0.6em;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.28;
+    }
+
+    main h1 > span[class*="6e6e73"] {
+      color: #6E6E73;
+    }
+
+    main h2:not(.ck-shelf-title) > span[class*="6e6e73"] {
+      color: #6E6E73;
+      font-size: 0.74em;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .ck-eyebrow {
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.03em;
@@ -94,12 +122,12 @@
       color: #B64400;
     }
 
-    .as-card-hero {
+    .ck-card-hero {
       border-radius: 28px;
       box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.07);
       transition: transform 0.35s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.35s cubic-bezier(0, 0, 0.5, 1);
     }
-    .as-card-hero:hover {
+    .ck-card-hero:hover {
       transform: scale(1.015);
       box-shadow: 2px 6px 18px rgba(0, 0, 0, 0.13);
     }
@@ -123,18 +151,18 @@
       box-shadow: 2px 6px 18px rgba(0, 0, 0, 0.12);
     }
 
-    .as-pill-blue {
+    .ck-pill-blue {
       background-color: #0071E3;
       color: #FFFFFF;
       border-radius: 980px;
       font-weight: 500;
       transition: background-color 0.2s ease;
     }
-    .as-pill-blue:hover {
+    .ck-pill-blue:hover {
       background-color: #0077ED;
     }
 
-    .as-pill-outline {
+    .ck-pill-outline {
       background-color: transparent;
       color: #1D1D1F;
       border: 1px solid #86868B;
@@ -148,27 +176,28 @@
       gap: 6px;
       transition: all 0.2s ease;
     }
-    .as-pill-outline:hover {
+    .ck-pill-outline:hover {
       background-color: #1D1D1F;
       color: #FFFFFF;
       border-color: #1D1D1F;
     }
 
-    .as-shelf-track {
+    .ck-shelf-track {
       display: flex;
       gap: 20px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
-      padding: 8px 4px 20px;
+      padding-top: 8px;
+      padding-bottom: 20px;
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    .as-shelf-track::-webkit-scrollbar {
+    .ck-shelf-track::-webkit-scrollbar {
       display: none;
     }
 
-    .as-paddle-btn {
+    .ck-paddle-btn {
       width: 36px;
       height: 36px;
       border-radius: 9999px;
@@ -179,10 +208,10 @@
       justify-content: center;
       transition: background 0.2s ease, opacity 0.2s ease;
     }
-    .as-paddle-btn:hover:not([disabled]) {
+    .ck-paddle-btn:hover:not([disabled]) {
       background: rgba(210, 210, 215, 0.92);
     }
-    .as-paddle-btn[disabled] {
+    .ck-paddle-btn[disabled] {
       opacity: 0.32;
       cursor: default;
     }
@@ -198,11 +227,11 @@
       font-weight: 500;
     }
 
-    .uniqlo-card-img { transition: transform 0.5s cubic-bezier(0, 0, 0.5, 1); }
-    .uniqlo-card:hover .uniqlo-card-img { transform: scale(1.035); }
+    .ck-card-img { transition: transform 0.5s cubic-bezier(0, 0, 0.5, 1); }
+    .ck-card:hover .ck-card-img { transform: scale(1.035); }
 
     /* =========================================================================
-       3D STUDY FLASHCARD PRODUCT SYSTEM (APPLE STORE ELEVATION)
+       3D STUDY FLASHCARD PRODUCT SYSTEM (CampusKit ELEVATION)
        ========================================================================= */
     .ck-flashcard {
       perspective: 1400px;
@@ -257,7 +286,7 @@
       z-index: 3;
     }
 
-    /* Rounded Apple Range Slider */
+    /* Rounded Range Slider */
     input[type="range"].ck-range {
       -webkit-appearance: none;
       appearance: none;
@@ -288,7 +317,7 @@
     }
   </style>
 </head>
-<body id="top" class="text-ink selection:bg-apple-blue selection:text-white min-h-screen flex flex-col">
+<body id="top" class="text-ink selection:bg-brand-blue selection:text-white min-h-screen flex flex-col">
 
   {{- partial "header.html" . -}}
 

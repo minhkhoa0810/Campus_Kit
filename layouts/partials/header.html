@@ -1,39 +1,41 @@
-<!-- CAMPUSKIT 56PX GLOBAL NAVIGATION + PROMINENT BRAND LOGO + EXPANDABLE SEARCH CURTAIN -->
-<header id="mainHeader" class="sticky top-0 z-40 h-14 bg-white/85 backdrop-blur-xl saturate-[180%] border-b border-black/[0.07] transition-colors">
-  <div class="max-w-[1180px] mx-auto px-4 h-14 flex items-center justify-between gap-3">
+<!-- CAMPUSKIT 64PX GLOBAL NAVIGATION + PROMINENT BRAND LOGO + EXPANDABLE SEARCH CURTAIN -->
+<header id="mainHeader" class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-xl saturate-[180%] border-b border-black/[0.08] transition-colors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
 
-    <!-- 1. Left: Mobile Hamburger + Minimalist CampusKit Emblem -->
-    <div class="flex items-center gap-2.5 shrink-0">
+    <!-- 1. Left: Mobile Hamburger + Prominent CampusKit Brand Lockup -->
+    <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
       <button
         id="openMobileMenuBtn"
         type="button"
         aria-label="Mở menu điều hướng"
-        class="lg:hidden -ml-1.5 w-8 h-8 rounded-full flex items-center justify-center text-[#1d1d1f]/80 hover:text-[#1d1d1f] hover:bg-black/[0.04] transition-colors focus:outline-none"
+        class="lg:hidden -ml-1.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#1d1d1f]/80 hover:text-[#1d1d1f] hover:bg-black/[0.05] transition-colors focus:outline-none"
       >
-        <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
           <path stroke-linecap="round" d="M3.75 7.5h16.5M3.75 16.5h16.5" />
         </svg>
       </button>
 
-      <a href="{{ "" | relURL }}" aria-label="{{ .Site.Params.brandName | default "CampusKit" }}" class="group inline-flex items-center gap-2.5 pr-3 lg:pr-5 lg:border-r lg:border-black/[0.08] focus:outline-none">
-        <img
-          src="{{ "images/logo-icon.png" | relURL }}"
-          alt="Logo {{ .Site.Params.brandName | default "CampusKit" }}"
-          class="w-9 h-9 rounded-[10px] shadow-[0_2px_8px_rgba(0,0,0,0.14)] ring-1 ring-black/[0.06] group-hover:scale-105 transition-transform duration-200 shrink-0"
-        />
+      <a href="{{ "" | relURL }}" aria-label="{{ .Site.Params.brandName | default "CampusKit" }}" class="group inline-flex items-center gap-2 sm:gap-3 pr-1 sm:pr-3.5 lg:pr-5 lg:border-r lg:border-black/[0.08] focus:outline-none">
+        <span class="relative shrink-0">
+          <img
+            src="{{ "images/logo-icon.png" | relURL }}"
+            alt="Logo {{ .Site.Params.brandName | default "CampusKit" }}"
+            class="w-9 h-9 sm:w-11 sm:h-11 rounded-[10px] sm:rounded-[12px] shadow-[0_4px_14px_rgba(15,30,54,0.24)] ring-2 ring-[#0071e3]/20 group-hover:scale-105 group-hover:shadow-[0_6px_18px_rgba(0,113,227,0.3)] transition-all duration-200"
+          />
+        </span>
         <span class="flex flex-col leading-none">
-          <span class="text-[17px] tracking-[-0.03em] text-[#1d1d1f]">
+          <span class="text-[18px] sm:text-[21px] tracking-[-0.03em] text-[#1d1d1f]">
             <strong class="font-bold">Campus</strong><span class="font-normal">Kit</span>
           </span>
-          <span class="hidden sm:block text-[9.5px] font-medium tracking-[0.02em] text-[#6e6e73] mt-0.5">
+          <span class="hidden sm:block text-[9.5px] font-medium tracking-[0.03em] text-[#6e6e73] mt-1">
             Study Desk Store
           </span>
         </span>
       </a>
     </div>
 
-    <!-- 2. Center: Apple Global Navigation Links -->
-    <nav aria-label="Menu điều hướng chính" class="hidden lg:flex items-center gap-5 text-[12.5px] tracking-[-0.01em]">
+    <!-- 2. Center: CampusKit Global Navigation Links -->
+    <nav aria-label="Menu điều hướng chính" class="hidden lg:flex items-center gap-4 xl:gap-6 text-[12px] tracking-[-0.01em]">
       {{ $currentPage := . }}
       {{ $menuItems := .Site.Menus.main | default .Site.Menus.pages }}
 
@@ -49,8 +51,8 @@
       {{ end }}
     </nav>
 
-    <!-- 3. Right: Search, Apple Bag & Student Account -->
-    <div class="flex items-center justify-end gap-3.5 sm:gap-4 shrink-0">
+    <!-- 3. Right: Search, Shopping Bag & Student Account -->
+    <div class="flex items-center justify-end gap-2.5 sm:gap-4 shrink-0">
       <button
         id="openSearchCurtainBtn"
         type="button"
@@ -89,9 +91,9 @@
 
   </div>
 
-  <!-- EXPANDABLE APPLE SEARCH CURTAIN -->
-  <div id="searchCurtainBackdrop" class="hidden fixed inset-x-0 top-14 bottom-0 z-40 bg-black/35 backdrop-blur-xs"></div>
-  <div id="appleSearchCurtain" class="hidden absolute inset-x-0 top-full z-50 bg-white border-b border-black/10 py-6 px-4 shadow-[0_20px_50px_rgba(0,0,0,0.16)]">
+  <!-- EXPANDABLE Search Curtain -->
+  <div id="searchCurtainBackdrop" class="hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-black/35 backdrop-blur-xs"></div>
+  <div id="ckSearchCurtain" class="hidden absolute inset-x-0 top-full z-50 bg-white border-b border-black/10 py-6 px-4 shadow-[0_20px_50px_rgba(0,0,0,0.16)]">
     <div class="max-w-[680px] mx-auto space-y-4">
       <div class="flex items-center gap-2.5 pb-2.5 border-b border-[#d2d2d7]">
         <form id="desktopSearchForm" class="flex-1 flex items-center gap-2.5 min-w-0">
@@ -120,7 +122,7 @@
           <button
             type="submit"
             aria-label="Tìm kiếm"
-            class="as-pill-blue px-3.5 py-1.5 text-[12px] shrink-0"
+            class="ck-pill-blue px-3.5 py-1.5 text-[12px] shrink-0"
           >
             Tìm
           </button>
@@ -157,9 +159,10 @@
   </div>
 </header>
 
-<!-- APPLE STORE EDUCATION PROMO RIBBON -->
+<!-- CampusKit EDUCATION PROMO RIBBON (HIDDEN ON HOMEPAGE TO AVOID DUPLICATING HERO FLASH SALE) -->
+{{ if not .IsHome }}
 <div class="bg-white border-b border-black/[0.05] py-2.5 px-4 text-center text-[12px] text-[#1d1d1f]">
-  <div class="max-w-[1024px] mx-auto leading-snug">
+  <div class="max-w-7xl mx-auto leading-snug">
     <span>Flash Sale mùa thi giảm đến 35% • Nhập mã <strong class="font-semibold">{{ .Site.Params.promoCode | default "SINHVIEN11" }}</strong> giảm thêm 15% (tối đa 70K) cho đơn từ 199.000₫.</span>
     <button
       id="copyPromoBtn"
@@ -171,14 +174,18 @@
     </button>
   </div>
 </div>
+{{ end }}
 
 <!-- MOBILE FROSTED NAVIGATION SHEET -->
 <div id="mobileNavBackdrop" class="fixed inset-0 bg-black/35 backdrop-blur-sm z-50 hidden transition-opacity lg:hidden">
   <aside class="fixed top-0 left-0 bottom-0 w-[84%] max-w-xs bg-white/95 backdrop-blur-2xl rounded-r-[28px] shadow-[0_20px_50px_rgba(0,0,0,0.18)] border-r border-black/[0.06] flex flex-col justify-between z-50 overflow-hidden">
-    <div class="px-6 h-14 border-b border-black/[0.06] flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <img src="{{ "images/logo-icon.png" | relURL }}" alt="Logo {{ .Site.Params.brandName | default "CampusKit" }}" class="w-8 h-8 rounded-[9px] shadow-sm shrink-0" />
-        <span class="text-[16px] tracking-[-0.025em] text-[#1d1d1f]"><strong class="font-bold">Campus</strong><span class="font-normal">Kit</span></span>
+    <div class="px-6 h-16 border-b border-black/[0.06] flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="{{ "images/logo-icon.png" | relURL }}" alt="Logo {{ .Site.Params.brandName | default "CampusKit" }}" class="w-10 h-10 rounded-[11px] shadow-[0_4px_12px_rgba(15,30,54,0.22)] ring-2 ring-[#0071e3]/15 shrink-0" />
+        <span class="flex flex-col leading-none">
+          <span class="text-[18px] tracking-[-0.025em] text-[#1d1d1f]"><strong class="font-bold">Campus</strong><span class="font-normal">Kit</span></span>
+          <span class="text-[9.5px] font-medium tracking-[0.03em] text-[#6e6e73] mt-0.5">Study Desk Store</span>
+        </span>
       </div>
       <button
         id="closeMobileMenuBtn"

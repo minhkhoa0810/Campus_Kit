@@ -1,9 +1,13 @@
-<!-- APPLE STORE BAG DRAWER -->
+<!-- CampusKit BAG DRAWER (MOBILE-OPTIMIZED SCROLL + DEMO CHECKOUT) -->
 <div id="cartDrawerBackdrop" class="fixed inset-0 bg-black/35 backdrop-blur-sm z-50 hidden transition-opacity">
-  <aside class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white/95 backdrop-blur-2xl sm:rounded-l-[28px] shadow-[0_24px_64px_rgba(0,0,0,0.2)] border-l border-black/[0.06] flex flex-col justify-between z-50 overflow-hidden">
-    <div class="px-6 py-5 border-b border-[#d2d2d7]/70 flex items-start justify-between bg-white/80">
+  <aside class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white/95 backdrop-blur-2xl sm:rounded-l-[28px] shadow-[0_24px_64px_rgba(0,0,0,0.2)] border-l border-black/[0.06] flex flex-col z-50 overflow-hidden">
+    <!-- Sticky Header -->
+    <div class="px-5 sm:px-6 py-4 border-b border-[#d2d2d7]/70 flex items-start justify-between bg-white/90 shrink-0">
       <div>
-        <h3 class="text-[19px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">Giỏ Hàng Của Bạn</h3>
+        <div class="flex items-center gap-2">
+          <h3 class="text-[18px] sm:text-[19px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">Giỏ Hàng Của Bạn</h3>
+          <span class="rounded-full bg-[#EBF4FF] text-[#0071E3] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">Chế độ thử</span>
+        </div>
         <p id="cartFreeShipHint" class="text-[12px] text-[#6e6e73] mt-0.5">Miễn phí giao KTX 2H cho đơn từ 199.000₫</p>
       </div>
       <button
@@ -14,94 +18,116 @@
       ><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
     </div>
 
-    <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 divide-y divide-[#d2d2d7]/60"></div>
+    <!-- Scrollable Middle Body (Items + Voucher + Demo Checkout Fields scroll smoothly together on short mobile screens) -->
+    <div class="flex-1 overflow-y-auto overscroll-contain">
+      <div id="cartItemsContainer" class="px-5 sm:px-6 py-3 divide-y divide-[#d2d2d7]/60 bg-white"></div>
 
-    <div class="p-6 border-t border-[#d2d2d7]/70 bg-[#F5F5F7] space-y-3.5">
-      <!-- Voucher Input inside Cart -->
-      <div>
-        <form id="cartVoucherForm" class="flex items-center gap-1.5 rounded-full border border-[#d2d2d7] bg-white p-1 focus-within:border-[#0071E3] transition-colors">
-          <input
-            id="cartVoucherInput"
-            type="text"
-            placeholder="Nhập mã ưu đãi (VD: SINHVIEN11)"
-            class="w-full pl-3.5 pr-2 py-1.5 text-[12px] font-medium uppercase text-[#1d1d1f] placeholder-[#86868b] focus:outline-none bg-transparent"
-          />
+      <div class="p-5 sm:p-6 border-t border-[#d2d2d7]/70 bg-[#F5F5F7] space-y-3">
+        <!-- Academic Demo Mode Notice -->
+        <div class="rounded-2xl bg-[#EBF4FF] border border-[#0071E3]/20 px-3.5 py-2.5 flex items-start justify-between gap-2 text-[11px] text-[#005BB5] leading-snug">
+          <span><strong class="font-semibold">Chế độ đặt thử (Demo):</strong> Không thanh toán thật, không thu dữ liệu cá nhân thật.</span>
           <button
-            type="submit"
-            class="rounded-full bg-[#1d1d1f] hover:bg-[#424245] text-white px-4 py-1.5 text-[11.5px] font-medium transition-colors shrink-0"
+            id="fillDemoCheckoutBtn"
+            type="button"
+            class="shrink-0 rounded-full bg-white text-[#0071E3] border border-[#0071E3]/25 hover:bg-[#0071E3] hover:text-white px-2.5 py-1 text-[10.5px] font-semibold transition-colors"
           >
-            Áp dụng
+            Điền mẫu
           </button>
-        </form>
-        <div id="cartAppliedVoucherBar" class="hidden mt-2 flex items-center justify-between rounded-2xl bg-[#0071E3]/[0.08] border border-[#0071E3]/20 px-3.5 py-2 text-[11.5px]">
-          <span id="cartAppliedVoucherText" class="font-medium text-[#0071E3]">Mã SINHVIEN11</span>
-          <button id="removeCartVoucherBtn" type="button" class="text-[#6e6e73] hover:text-[#1d1d1f] underline">Gỡ</button>
+        </div>
+
+        <!-- Voucher Input inside Cart -->
+        <div>
+          <form id="cartVoucherForm" class="flex items-center gap-1.5 rounded-full border border-[#d2d2d7] bg-white p-1 focus-within:border-[#0071E3] transition-colors">
+            <input
+              id="cartVoucherInput"
+              type="text"
+              placeholder="Nhập mã ưu đãi (VD: SINHVIEN11)"
+              class="w-full pl-3.5 pr-2 py-1.5 text-[12px] font-medium uppercase text-[#1d1d1f] placeholder-[#86868b] focus:outline-none bg-transparent"
+            />
+            <button
+              type="submit"
+              class="rounded-full bg-[#1d1d1f] hover:bg-[#424245] text-white px-4 py-1.5 text-[11.5px] font-medium transition-colors shrink-0"
+            >
+              Áp dụng
+            </button>
+          </form>
+          <div id="cartAppliedVoucherBar" class="hidden mt-2 flex items-center justify-between rounded-2xl bg-[#0071E3]/[0.08] border border-[#0071E3]/20 px-3.5 py-2 text-[11.5px]">
+            <span id="cartAppliedVoucherText" class="font-medium text-[#0071E3]">Mã SINHVIEN11</span>
+            <button id="removeCartVoucherBtn" type="button" class="text-[#6e6e73] hover:text-[#1d1d1f] underline">Gỡ</button>
+          </div>
+        </div>
+
+        <!-- Checkout Customer Info + Pickup Location + 3 Payment Methods (Demo) -->
+        <div class="space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <input
+              id="cartCustomerName"
+              type="text"
+              placeholder="Tên mẫu (VD: Minh Khoa) *"
+              aria-label="Tên người nhận (mẫu)"
+              class="w-full rounded-2xl border border-[#d2d2d7] bg-white focus:border-[#0071E3] px-3.5 py-2 text-[12px] text-[#1d1d1f] placeholder-[#86868b] focus:outline-none transition-colors"
+            />
+            <input
+              id="cartCustomerPhone"
+              type="tel"
+              placeholder="SĐT mẫu (0901234567) *"
+              aria-label="Số điện thoại (mẫu)"
+              class="w-full rounded-2xl border border-[#d2d2d7] bg-white focus:border-[#0071E3] px-3.5 py-2 text-[12px] text-[#1d1d1f] placeholder-[#86868b] focus:outline-none transition-colors"
+            />
+          </div>
+          <div class="relative">
+            <select
+              id="cartDeliveryInput"
+              aria-label="Chọn điểm nhận hàng"
+              class="w-full appearance-none rounded-2xl border border-[#d2d2d7] bg-white focus:border-[#0071E3] pl-3.5 pr-8 py-2 text-[12px] font-medium text-[#1d1d1f] focus:outline-none transition-colors cursor-pointer"
+            >
+              <option value="khtn">CS1 – ĐH Khoa học Tự nhiên (227 Nguyễn Văn Cừ, P. Chợ Quán)</option>
+              <option value="ktx-a">Ký túc xá Khu A – ĐHQG-HCM (P. Linh Xuân)</option>
+              <option value="ktx-b">Ký túc xá Khu B – ĐHQG-HCM (P. Đông Hòa)</option>
+            </select>
+            <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#6e6e73]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Phương thức thanh toán (Chế độ thử)">
+            <label class="flex items-center justify-center gap-1.5 rounded-xl border border-[#d2d2d7] bg-white px-2 py-2 text-[11px] font-medium text-[#1d1d1f] cursor-pointer has-[:checked]:border-[#0071E3] has-[:checked]:bg-[#0071E3]/[0.06] has-[:checked]:text-[#0071E3]">
+              <input type="radio" name="cartPaymentMethod" value="COD" checked class="accent-[#0071E3] w-3.5 h-3.5" />
+              <span>COD</span>
+            </label>
+            <label class="flex items-center justify-center gap-1.5 rounded-xl border border-[#d2d2d7] bg-white px-2 py-2 text-[11px] font-medium text-[#1d1d1f] cursor-pointer has-[:checked]:border-[#0071E3] has-[:checked]:bg-[#0071E3]/[0.06] has-[:checked]:text-[#0071E3]">
+              <input type="radio" name="cartPaymentMethod" value="VietQR" class="accent-[#0071E3] w-3.5 h-3.5" />
+              <span>VietQR</span>
+            </label>
+            <label class="flex items-center justify-center gap-1.5 rounded-xl border border-[#d2d2d7] bg-white px-2 py-2 text-[11px] font-medium text-[#1d1d1f] cursor-pointer has-[:checked]:border-[#0071E3] has-[:checked]:bg-[#0071E3]/[0.06] has-[:checked]:text-[#0071E3]">
+              <input type="radio" name="cartPaymentMethod" value="MoMo" class="accent-[#0071E3] w-3.5 h-3.5" />
+              <span>Ví MoMo</span>
+            </label>
+          </div>
         </div>
       </div>
+    </div>
 
-      <!-- Checkout Customer Info + Pickup Location + Payment Method (L02) -->
-      <div class="space-y-2">
-        <div class="grid grid-cols-2 gap-2">
-          <input
-            id="cartCustomerName"
-            type="text"
-            placeholder="Họ và tên *"
-            aria-label="Họ và tên người nhận"
-            class="w-full rounded-2xl border border-[#d2d2d7] bg-white focus:border-[#0071E3] px-3.5 py-2 text-[12px] text-[#1d1d1f] placeholder-[#86868b] focus:outline-none transition-colors"
-          />
-          <input
-            id="cartCustomerPhone"
-            type="tel"
-            placeholder="Số điện thoại *"
-            aria-label="Số điện thoại người nhận"
-            class="w-full rounded-2xl border border-[#d2d2d7] bg-white focus:border-[#0071E3] px-3.5 py-2 text-[12px] text-[#1d1d1f] placeholder-[#86868b] focus:outline-none transition-colors"
-          />
-        </div>
-        <div class="relative">
-          <select
-            id="cartDeliveryInput"
-            aria-label="Chọn điểm nhận hàng"
-            class="w-full appearance-none rounded-2xl border border-[#d2d2d7] bg-white focus:border-[#0071E3] pl-3.5 pr-8 py-2 text-[12px] font-medium text-[#1d1d1f] focus:outline-none transition-colors cursor-pointer"
-          >
-            <option value="khtn">CS1 – ĐH Khoa học Tự nhiên (227 Nguyễn Văn Cừ, P. Chợ Quán)</option>
-            <option value="ktx-a">Ký túc xá Khu A – ĐHQG-HCM (P. Linh Xuân)</option>
-            <option value="ktx-b">Ký túc xá Khu B – ĐHQG-HCM (P. Đông Hòa)</option>
-          </select>
-          <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#6e6e73]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-        </div>
-        <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Phương thức thanh toán">
-          <label class="flex items-center gap-2 rounded-xl border border-[#d2d2d7] bg-white px-3 py-2 text-[11.5px] font-medium text-[#1d1d1f] cursor-pointer has-[:checked]:border-[#0071E3] has-[:checked]:bg-[#0071E3]/[0.05]">
-            <input type="radio" name="cartPaymentMethod" value="COD" checked class="accent-[#0071E3]" />
-            <span>Tiền mặt (COD)</span>
-          </label>
-          <label class="flex items-center gap-2 rounded-xl border border-[#d2d2d7] bg-white px-3 py-2 text-[11.5px] font-medium text-[#1d1d1f] cursor-pointer has-[:checked]:border-[#0071E3] has-[:checked]:bg-[#0071E3]/[0.05]">
-            <input type="radio" name="cartPaymentMethod" value="VietQR" class="accent-[#0071E3]" />
-            <span>Chuyển khoản VietQR</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="space-y-1.5 pt-2.5 border-t border-[#d2d2d7]/80 text-[13px]">
+    <!-- Sticky Bottom Total & Checkout CTA -->
+    <div class="px-5 sm:px-6 py-4 border-t border-[#d2d2d7]/80 bg-white space-y-2.5 shrink-0">
+      <div class="space-y-1 text-[12.5px]">
         <div class="flex items-center justify-between text-[#6e6e73]">
           <span>Tạm tính</span>
-          <span id="cartSubtotal" class="font-medium text-[#1d1d1f]">0₫</span>
+          <span id="cartSubtotal" class="font-medium text-[#1d1d1f] tabular-nums">0₫</span>
         </div>
-        <div id="cartDiscountRow" class="hidden flex items-center justify-between text-[#B64400]">
+        <div id="cartDiscountRow" class="hidden flex items-center justify-between text-[#047857]">
           <span>Tiết kiệm ưu đãi</span>
-          <span id="cartDiscountAmount" class="font-semibold">-0₫</span>
+          <span id="cartDiscountAmount" class="font-semibold tabular-nums">-0₫</span>
         </div>
-        <div class="flex items-center justify-between pt-1.5">
+        <div class="flex items-center justify-between pt-1">
           <span class="font-semibold text-[#1d1d1f]">Tổng cộng</span>
-          <span id="cartFinalTotal" class="text-[19px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">0₫</span>
+          <span id="cartFinalTotal" class="text-[18px] font-semibold tracking-[-0.02em] text-[#1d1d1f] tabular-nums">0₫</span>
         </div>
       </div>
 
       <button
         id="checkoutBtn"
         type="button"
-        class="as-pill-blue w-full py-3.5 px-6 text-[14px] tracking-[-0.01em] shadow-sm"
+        class="ck-pill-blue w-full py-3 px-6 text-[13.5px] tracking-[-0.01em] shadow-sm"
       >
-        Thanh Toán • Đặt Nhận Hàng
+        Đặt Hàng Thử (Chế Độ Demo) ›
       </button>
     </div>
   </aside>
@@ -120,7 +146,7 @@
   </div>
 </div>
 
-<!-- LOGIN MODAL (APPLE / CAMPUSKIT ID STYLE) -->
+<!-- LOGIN MODAL (CampusKit / CAMPUSKIT ID STYLE) -->
 <div id="loginModalBackdrop" class="fixed inset-0 bg-black/40 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
   <div class="bg-white/95 backdrop-blur-2xl rounded-[28px] shadow-[0_24px_64px_rgba(0,0,0,0.22)] border border-black/[0.05] w-full max-w-[420px] p-7 sm:p-8 relative">
     <button
@@ -131,7 +157,7 @@
     ><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
 
     <div class="mb-6">
-      <p class="as-eyebrow mb-1.5">CampusKit ID • Giáo Dục</p>
+      <p class="ck-eyebrow mb-1.5">CampusKit ID • Giáo Dục</p>
       <h3 class="text-[24px] font-semibold tracking-[-0.022em] text-[#1d1d1f] leading-tight">Đăng nhập nhanh hơn.</h3>
       <p class="text-[13px] text-[#6e6e73] leading-relaxed mt-2">
         Sử dụng email sinh viên (<span class="font-medium text-[#1d1d1f]">.edu.vn</span>) hoặc số điện thoại để đồng bộ giỏ hàng và mở khóa mã <span class="font-medium text-[#1d1d1f]">EDU15VIP</span> (-15%).
@@ -145,7 +171,7 @@
           id="loginEmailInput"
           type="text"
           required
-          placeholder="mssv@student.edu.vn"
+          placeholder="mssv@student.hcmus.edu.vn"
           class="w-full rounded-2xl border border-[#d2d2d7] bg-[#F5F5F7] focus:bg-white focus:border-[#0071E3] px-4 py-3 text-[14px] text-[#1d1d1f] placeholder-[#86868b] focus:outline-none transition-colors"
         />
       </div>
@@ -161,10 +187,13 @@
       </div>
       <button
         type="submit"
-        class="as-pill-blue w-full py-3.5 text-[14px] tracking-[-0.01em] shadow-sm mt-2"
+        class="ck-pill-blue w-full py-3.5 text-[14px] tracking-[-0.01em] shadow-sm mt-2"
       >
-        Đăng Nhập Tài Khoản
+        Đăng Nhập Thử (Chế Độ Demo)
       </button>
+      <p class="text-[11px] text-[#86868b] text-center leading-snug">
+        Chế độ thử đồ án • Không lưu mật khẩu hay thông tin cá nhân thật lên máy chủ.
+      </p>
     </form>
   </div>
 </div>
@@ -182,7 +211,7 @@
   </div>
 </div>
 
-<!-- APPLE FROSTED TOAST NOTIFICATION -->
+<!-- CampusKit FROSTED TOAST NOTIFICATION -->
 <div id="toastNotification" class="fixed bottom-6 right-6 z-50 rounded-full bg-[#1d1d1f]/90 backdrop-blur-xl text-white border border-white/10 px-5 py-3 shadow-[0_14px_34px_rgba(0,0,0,0.24)] transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-xs sm:max-w-sm">
   <div class="flex items-center gap-2.5">
     <span class="w-2 h-2 rounded-full bg-[#30D158] shrink-0"></span>

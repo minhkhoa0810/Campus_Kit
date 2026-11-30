@@ -1,4 +1,4 @@
-// CampusKit — Apple Store Smooth Motion System powered by GSAP 3 + ScrollTrigger + Flip
+// CampusKit — CampusKit Smooth Motion System powered by GSAP 3 + ScrollTrigger + Flip
 (function () {
   const prefersReduced =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -205,7 +205,7 @@
   window.CampusKitMotion = Motion;
 
   // ===========================================================================
-  // 2. APPLE STORE ENTRANCE & SCROLLTRIGGER CHOREOGRAPHY
+  // 2. CampusKit ENTRANCE & SCROLLTRIGGER CHOREOGRAPHY
   // ===========================================================================
   document.addEventListener('DOMContentLoaded', () => {
     if (!Motion.enabled) return;
@@ -223,12 +223,12 @@
       });
     }
 
-    // B. Apple Split Header Entrance (h1 + Breadcrumb + Filter Pills)
+    // B. Split Header Entrance (h1 + Breadcrumb + Filter Pills)
     const topSection = document.querySelector('main > section:first-of-type');
     if (topSection) {
       const heroTargets = Array.from(
         topSection.querySelectorAll(
-          'nav[aria-label="Breadcrumb"], h1, h1 + p, #lookbookFilterBar > button, #trackingTabBar > button, #voucherFilterBar > button'
+          'nav[aria-label="Breadcrumb"], h1, h1 + p, #trackingTabBar > button, #voucherFilterBar > button'
         )
       );
       if (heroTargets.length) {
@@ -278,11 +278,11 @@
         });
       };
 
-      // Apple Shelf Titles & Residual Headlines
-      batchReveal('h1, .as-shelf-title', 0.05, 16, 'expo.out');
+      // Shelf Titles & Residual Headlines
+      batchReveal('h1, .ck-shelf-title', 0.05, 16, 'expo.out');
 
-      // Apple Hero Showcase Cards & Category Tiles
-      batchReveal('.as-card-hero', 0.065, 24, 'expo.out');
+      // Hero Showcase Cards & Category Tiles
+      batchReveal('.ck-card-hero', 0.065, 24, 'expo.out');
       batchReveal('#categoryGrid > *:not(.hidden)', 0.04, 18, 'power3.out');
 
       // Product Cards (Horizontal Shelves + /san-pham/ Grid)
@@ -295,28 +295,7 @@
       // /cong-cu/ Study Hub Workspaces
       batchReveal('#tool-exam, #tool-deadline', 0.09, 24, 'expo.out');
 
-      // /goc-hoc-tap/ Lookbook Showcases & Frosted Hotspot Pins
-      batchReveal('.lookbook-card:not(.hidden)', 0.09, 26, 'expo.out');
-      const pins = document.querySelectorAll('[data-hotspot-pin]');
-      if (pins.length) {
-        gsap.fromTo(
-          pins,
-          { xPercent: -50, yPercent: -50, scale: 0, opacity: 0 },
-          {
-            xPercent: -50,
-            yPercent: -50,
-            scale: 1,
-            opacity: 1,
-            duration: 0.52,
-            stagger: 0.055,
-            delay: 0.2,
-            ease: 'expo.out',
-            clearProps: 'transform,opacity'
-          }
-        );
-      }
-
-      // Apple Value Cards, Principles, Service Pickup Stations
+      // Value Cards, Principles, Service Pickup Stations
       batchReveal('.ck-elevated-card', 0.06, 20, 'power3.out');
     }
   });

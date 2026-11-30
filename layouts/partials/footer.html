@@ -1,32 +1,32 @@
-<!-- APPLE STORE VIETNAM INSPIRED QUICK LINKS, FOOTNOTES & DIRECTORY FOOTER -->
+<!-- CampusKit QUICK LINKS, FOOTNOTES & DIRECTORY FOOTER -->
 <footer class="bg-[#F5F5F7] text-[#1d1d1f] pt-10 pb-8 mt-8 border-t border-[#d2d2d7]/70">
-  <div class="max-w-[1024px] mx-auto px-4 sm:px-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- 1. Quick Links Shelf ("Liên Kết Nhanh") -->
     <div class="pb-9">
       <h2 class="text-xl font-semibold text-[#1d1d1f] tracking-[-0.018em] mb-4">Liên Kết Nhanh</h2>
       <div class="flex flex-wrap items-center gap-2.5">
-        <a href="{{ "gioi-thieu/" | relURL }}" class="as-pill-outline">
+        <a href="{{ "gioi-thieu/" | relURL }}" class="ck-pill-outline">
           <span>Giới Thiệu &amp; Liên Hệ</span>
           <span aria-hidden="true" class="text-[11px] opacity-75">↗</span>
         </a>
-        <a href="{{ "tra-cuu/" | relURL }}" class="as-pill-outline">
+        <a href="{{ "tra-cuu/" | relURL }}" class="ck-pill-outline">
           <span>Trạng Thái Đơn Hàng</span>
           <span aria-hidden="true" class="text-[11px] opacity-75">↗</span>
         </a>
-        <a href="{{ "ma-giam-gia/" | relURL }}" class="as-pill-outline">
+        <a href="{{ "ma-giam-gia/" | relURL }}" class="ck-pill-outline">
           <span>Ưu Đãi Sinh Viên .edu.vn</span>
           <span aria-hidden="true" class="text-[11px] opacity-75">↗</span>
         </a>
-        <a href="{{ "cong-cu/" | relURL }}" class="as-pill-outline">
+        <a href="{{ "cong-cu/" | relURL }}" class="ck-pill-outline">
           <span>Study Hub: Pomodoro, Lịch thi &amp; Deadline</span>
           <span aria-hidden="true" class="text-[11px] opacity-75">↗</span>
         </a>
-        <a href="{{ "combo/" | relURL }}" class="as-pill-outline">
+        <a href="{{ "combo/" | relURL }}" class="ck-pill-outline">
           <span>Combo Tiết Kiệm</span>
           <span aria-hidden="true" class="text-[11px] opacity-75">↗</span>
         </a>
-        <button type="button" data-info-modal="shipping-policy" class="as-pill-outline">
+        <button type="button" data-info-modal="shipping-policy" class="ck-pill-outline">
           <span>Đổi Trả 30 Ngày</span>
         </button>
       </div>
@@ -42,17 +42,17 @@
       </p>
     </div>
 
-    <!-- 3. Apple Directory Breadcrumb -->
-    <nav aria-label="Đường dẫn trang" class="flex items-center gap-2 text-[12px] text-[#424245] mb-6">
-      <a href="{{ "" | relURL }}" class="inline-flex items-center gap-2 text-[#1d1d1f] hover:underline">
-        <img src="{{ "images/logo-icon.png" | relURL }}" alt="Logo {{ .Site.Params.brandName | default "CampusKit" }}" class="w-6 h-6 rounded-[6px] shadow-sm shrink-0" />
-        <span class="text-[13.5px] tracking-[-0.02em]"><strong class="font-bold">Campus</strong><span class="font-normal">Kit</span></span>
+    <!-- 3. CampusKit Directory Breadcrumb -->
+    <nav aria-label="Đường dẫn trang" class="flex items-center gap-2.5 text-[12px] text-[#424245] mb-6">
+      <a href="{{ "" | relURL }}" class="group inline-flex items-center gap-2.5 text-[#1d1d1f] hover:opacity-90 transition-opacity">
+        <img src="{{ "images/logo-icon.png" | relURL }}" alt="Logo {{ .Site.Params.brandName | default "CampusKit" }}" class="w-8 h-8 rounded-[9px] shadow-[0_3px_10px_rgba(15,30,54,0.18)] ring-1 ring-[#0071e3]/20 shrink-0" />
+        <span class="text-[15.5px] tracking-[-0.025em]"><strong class="font-bold">Campus</strong><span class="font-normal">Kit</span></span>
       </a>
-      <span aria-hidden="true" class="text-[#86868b] text-[13px]">›</span>
-      <span class="text-[#6e6e73]">Cửa Hàng Trực Tuyến</span>
+      <span aria-hidden="true" class="text-[#86868b] text-[14px]">›</span>
+      <span class="text-[#6e6e73] font-medium">Cửa Hàng Trực Tuyến</span>
     </nav>
 
-    <!-- 4. 4-Column Apple Store Directory -->
+    <!-- 4. 4-Column CampusKit Directory -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-7 border-b border-[#d2d2d7] text-[12px]">
 
       <!-- Column 1: Khám Phá & Mua Sắm -->
@@ -144,12 +144,12 @@
             id="newsletterEmail"
             type="email"
             required
-            placeholder="mssv@student.edu.vn"
+            placeholder="mssv@student.hcmus.edu.vn"
             class="w-full bg-transparent pl-3 pr-1 py-1.5 text-[12px] text-[#1d1d1f] placeholder-[#86868b] focus:outline-none"
           />
           <button
             type="submit"
-            class="as-pill-blue px-3.5 py-1.5 text-[11.5px] shrink-0"
+            class="ck-pill-blue px-3.5 py-1.5 text-[11.5px] shrink-0"
           >
             Đăng ký
           </button>

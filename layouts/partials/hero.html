@@ -1,169 +1,237 @@
-<!-- CAMPUSKIT STOREFRONT HERO: CLEAR BRAND + SLOGAN + USP + VISUAL PRODUCT SHOWCASE + CATEGORY RIBBON -->
+<!-- CAMPUSKIT FLAGSHIP HERO: HIGH-CONTRAST NAVY BANNER + CRISP WHITE PRODUCT SHOWCASE + COLOR-CODED CATEGORY GRID -->
 <section aria-label="Cửa hàng CampusKit">
-  <!-- Row 1: 2-Column Positioning Hero -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-6 sm:pb-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
+  <!-- Row 1: Full-Bleed Edge-to-Edge Editorial Flagship Hero -->
+  <div class="relative w-full overflow-hidden bg-gradient-to-br from-[#0A1628] via-[#102342] to-[#163159] text-white border-b border-white/[0.08]">
+    <!-- Crisp Ambient Glows & Subtle Architectural Grid -->
+    <div class="pointer-events-none absolute -top-28 -left-20 w-[440px] h-[440px] rounded-full bg-[#0071e3]/35 blur-[110px]" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-32 right-1/4 w-[380px] h-[380px] rounded-full bg-[#38bdf8]/20 blur-[100px]" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 opacity-[0.06]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;" aria-hidden="true"></div>
 
-      <!-- Left Column (7/12): Brand Name, Slogan, What We Sell, CTAs & 3 USPs -->
-      <div class="lg:col-span-7 space-y-5">
-        <div class="inline-flex items-center gap-2 rounded-full bg-white border border-black/[0.07] shadow-[0_2px_8px_rgba(0,0,0,0.05)] pl-1.5 pr-3.5 py-1">
-          <img
-            src="{{ "images/logo-icon.png" | relURL }}"
-            alt="CampusKit"
-            class="w-5 h-5 rounded-[6px] shrink-0"
-          />
-          <span class="text-[11px] font-semibold tracking-wide text-[#1d1d1f] uppercase">
-            Văn phòng phẩm &amp; Thiết bị bàn học sinh viên
-          </span>
-        </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11 lg:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
 
-        <div class="space-y-3">
-          <h1 class="text-4xl sm:text-5xl lg:text-[50px] font-semibold tracking-[-0.03em] leading-[1.08]">
-            <span class="text-[#1d1d1f]">{{ .Site.Params.brandName | default "CampusKit" }}.</span>
-            <span class="text-[#6e6e73] block sm:inline">{{ .Site.Params.slogan | default "Đủ Đồ Dùng, Vào Học Là Chiến!" }}</span>
-          </h1>
-          <p class="text-[14.5px] sm:text-[15.5px] text-[#424245] leading-relaxed max-w-2xl">
-            Chọn lọc trọn bộ đồ dùng cho góc học tập tối giản: từ <strong class="font-medium text-[#1d1d1f]">bút viết, vở, máy tính cầm tay</strong> đến <strong class="font-medium text-[#1d1d1f]">bàn phím, chuột êm ái, tai nghe chống ồn và đèn học</strong>.
-          </p>
-        </div>
+        <!-- Left Column (6/12): Flagship Brand Statement, CTAs & Frosted Flash Sale -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2.5 rounded-full bg-white/[0.12] backdrop-blur-md border border-white/[0.18] pl-1.5 pr-4 py-1.5 shadow-sm">
+            <img
+              src="{{ "images/logo-icon.png" | relURL }}"
+              alt="CampusKit"
+              class="w-5 h-5 rounded-[6px] shrink-0"
+            />
+            <span class="text-[10.5px] font-semibold tracking-[0.07em] text-sky-100 uppercase">
+              {{ .Site.Params.hero.collectionTag | default "WINTER EXAM COLLECTION • 2026" }}
+            </span>
+          </div>
 
-        <!-- Primary & Secondary CTAs -->
-        <div class="flex flex-wrap items-center gap-3 pt-0.5">
-          <a
-            href="{{ "san-pham/" | relURL }}"
-            class="as-pill-blue inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs sm:text-[13px] font-medium px-5 py-2.5 shadow-sm transition-colors"
+          <div class="space-y-3.5">
+            <h1 class="text-4xl sm:text-5xl lg:text-[58px] font-semibold tracking-[-0.03em] leading-[1.08] text-white">
+              <span>{{ .Site.Params.brandName | default "CampusKit" }}.</span>
+              <span class="text-[#a1a1a6] !text-[#CBD5E1]">{{ .Site.Params.slogan | default "Đủ Đồ Dùng, Vào Học Là Chiến!" }}</span>
+            </h1>
+            <p class="text-[14.5px] sm:text-[15.5px] text-slate-200/85 leading-relaxed max-w-lg">
+              Trọn bộ học cụ tối giản giá sinh viên cho góc học tập KTX: từ <strong class="font-medium text-white">bút viết, sổ vở, máy tính</strong> đến <strong class="font-medium text-white">bàn phím êm, tai nghe chống ồn và đèn học</strong>.
+            </p>
+          </div>
+
+          <!-- 2 High-Contrast CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-0.5">
+            <a
+              href="{{ "san-pham/" | relURL }}"
+              class="ck-pill-blue inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0071e3] hover:bg-[#1a84f0] text-white text-xs sm:text-[13.5px] font-medium px-6 py-3 shadow-[0_10px_28px_rgba(0,113,227,0.45)] transition-all"
+            >
+              <span>Khám phá {{ len hugo.Data.products }} sản phẩm</span>
+              <span aria-hidden="true">›</span>
+            </a>
+            <a
+              href="{{ "combo/" | relURL }}"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/[0.12] hover:bg-white/[0.2] backdrop-blur-md border border-white/[0.22] text-white text-xs sm:text-[13.5px] font-medium px-5 py-3 transition-all"
+            >
+              <span>Xem Combo tiết kiệm</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Consolidated Frosted Glass Flash Sale Bar -->
+          <div
+            id="flashSaleHeroBar"
+            class="rounded-2xl bg-white/[0.09] backdrop-blur-md border border-amber-300/25 px-4 py-3.5 mt-2 shadow-[0_8px_24px_rgba(0,0,0,0.16)]"
           >
-            <span>Khám phá {{ len hugo.Data.products }} sản phẩm</span>
-            <span aria-hidden="true">›</span>
-          </a>
-          <a
-            href="{{ "combo/" | relURL }}"
-            class="inline-flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-[#fafafc] border border-[#d2d2d7] hover:border-[#86868b] text-[#1d1d1f] text-xs sm:text-[13px] font-medium px-5 py-2.5 transition-colors"
-          >
-            <span>Xem Combo tiết kiệm</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a
-            href="{{ "cong-cu/" | relURL }}"
-            class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-[#0066cc] hover:underline px-2 py-2"
-          >
-            <span>Dùng đồng hồ Pomodoro</span>
-            <span aria-hidden="true">›</span>
-          </a>
-        </div>
-
-        <!-- 3 Distinct USPs (Điểm riêng của CampusKit) -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
-          <div class="rounded-2xl bg-white border border-black/[0.05] shadow-[0_1px_6px_rgba(0,0,0,0.03)] p-3.5">
-            <p class="text-[11px] font-semibold text-[#0071e3] mb-0.5">Đặc quyền .edu.vn</p>
-            <p class="text-[12px] text-[#424245] leading-snug">Xác thực email sinh viên giảm 15% (tối đa 150K) mọi đơn.</p>
-          </div>
-          <div class="rounded-2xl bg-white border border-black/[0.05] shadow-[0_1px_6px_rgba(0,0,0,0.03)] p-3.5">
-            <p class="text-[11px] font-semibold text-[#1d1d1f] mb-0.5">Tối ưu mọi bàn học</p>
-            <p class="text-[12px] text-[#424245] leading-snug">Thiết bị gọn gàng, êm ái không ồn, lắp không khoan tường.</p>
-          </div>
-          <div class="rounded-2xl bg-white border border-black/[0.05] shadow-[0_1px_6px_rgba(0,0,0,0.03)] p-3.5">
-            <p class="text-[11px] font-semibold text-[#b64400] mb-0.5">Tích hợp tiện ích học</p>
-            <p class="text-[12px] text-[#424245] leading-snug">Có sẵn Pomodoro &amp; thẻ lật 3D xem nhanh thông số.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column (5/12): Visual 2x2 Product Bento Showcase + Live Flash Sale -->
-      <div class="lg:col-span-5 space-y-3.5">
-        <div class="rounded-[24px] bg-white border border-black/[0.05] shadow-[2px_6px_20px_rgba(0,0,0,0.05)] p-3.5">
-          <div class="grid grid-cols-2 gap-2.5">
-            <a href="{{ "san-pham/?cat=Stationery" | relURL }}" class="group relative aspect-square rounded-2xl bg-[#f5f5f7] overflow-hidden block">
-              <img src="{{ "images/prod-13.jpg" | relURL }}" alt="Dụng cụ viết" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              <span class="absolute bottom-2 left-2 rounded-full bg-white/90 backdrop-blur-md px-2.5 py-1 text-[10.5px] font-semibold text-[#1d1d1f] shadow-sm">
-                Dụng cụ viết
+            <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 uppercase tracking-wider">
+                <svg class="w-3.5 h-3.5 inline-block shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>
+                Flash Sale Mùa Thi • Giảm đến 35%
               </span>
-            </a>
-            <a href="{{ "san-pham/?cat=Workspace" | relURL }}" class="group relative aspect-square rounded-2xl bg-[#f5f5f7] overflow-hidden block">
-              <img src="{{ "images/prod-3-notebook.jpg" | relURL }}" alt="Văn phòng phẩm" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              <span class="absolute bottom-2 left-2 rounded-full bg-white/90 backdrop-blur-md px-2.5 py-1 text-[10.5px] font-semibold text-[#1d1d1f] shadow-sm">
-                Văn phòng phẩm
-              </span>
-            </a>
-            <a href="{{ "san-pham/?cat=Tiện%20ích%20không%20gian" | relURL }}" class="group relative aspect-square rounded-2xl bg-[#f5f5f7] overflow-hidden block">
-              <img src="{{ "images/prod-1.jpg" | relURL }}" alt="Tiện ích góc học tập" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              <span class="absolute bottom-2 left-2 rounded-full bg-white/90 backdrop-blur-md px-2.5 py-1 text-[10.5px] font-semibold text-[#1d1d1f] shadow-sm">
-                Tiện ích góc học tập
-              </span>
-            </a>
-            <a href="{{ "san-pham/?cat=Năng%20suất" | relURL }}" class="group relative aspect-square rounded-2xl bg-[#f5f5f7] overflow-hidden block">
-              <img src="{{ "images/prod-33.jpg" | relURL }}" alt="Thiết bị học tập" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              <span class="absolute bottom-2 left-2 rounded-full bg-white/90 backdrop-blur-md px-2.5 py-1 text-[10.5px] font-semibold text-[#1d1d1f] shadow-sm">
-                Thiết bị học tập
-              </span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Compact Live Flash Sale Countdown Bar -->
-        <div
-          id="flashSaleHeroBar"
-          class="bg-white rounded-2xl p-3.5 shadow-[2px_4px_12px_rgba(0,0,0,0.05)] border border-black/[0.04]"
-        >
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#b64400] uppercase tracking-wider"><svg class="w-3.5 h-3.5 inline-block shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg> Flash Sale Mùa Thi • Giảm đến 35%</span>
-            <span class="text-[10.5px] font-medium text-[#6e6e73]">Mã {{ .Site.Params.promoCode | default "SINHVIEN11" }} (-15%, tối đa 70K)</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1" aria-label="Đồng hồ đếm ngược khuyến mãi">
-              <div class="inline-flex items-baseline gap-0.5 rounded-lg bg-[#f5f5f7] px-2 py-1 text-[#1d1d1f]">
-                <span id="cdDays" class="text-xs font-semibold tabular-nums">05</span>
-                <span class="text-[9px] font-medium text-[#6e6e73]">n</span>
-              </div>
-              <span class="text-[#86868b] text-xs font-semibold select-none">:</span>
-              <div class="inline-flex items-baseline gap-0.5 rounded-lg bg-[#f5f5f7] px-2 py-1 text-[#1d1d1f]">
-                <span id="cdHours" class="text-xs font-semibold tabular-nums">14</span>
-                <span class="text-[9px] font-medium text-[#6e6e73]">g</span>
-              </div>
-              <span class="text-[#86868b] text-xs font-semibold select-none">:</span>
-              <div class="inline-flex items-baseline gap-0.5 rounded-lg bg-[#f5f5f7] px-2 py-1 text-[#1d1d1f]">
-                <span id="cdMinutes" class="text-xs font-semibold tabular-nums">48</span>
-                <span class="text-[9px] font-medium text-[#6e6e73]">p</span>
-              </div>
-              <span class="text-[#86868b] text-xs font-semibold select-none">:</span>
-              <div id="cdSecondsBox" class="inline-flex items-baseline gap-0.5 rounded-lg bg-[#0071e3] px-2 py-1 text-white shadow-sm">
-                <span id="cdSeconds" class="text-xs font-semibold tabular-nums">32</span>
-                <span class="text-[9px] font-medium text-white/85">s</span>
-              </div>
+              <button
+                id="copyPromoBtn"
+                type="button"
+                data-promo="{{ .Site.Params.promoCode | default "SINHVIEN11" }}"
+                class="text-[11.5px] font-medium text-sky-300 hover:text-white hover:underline whitespace-nowrap transition-colors"
+                title="Bấm để sao chép mã giảm giá"
+              >
+                Sao chép mã {{ .Site.Params.promoCode | default "SINHVIEN11" }} (-15%) ›
+              </button>
             </div>
 
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-1.5" aria-label="Đồng hồ đếm ngược khuyến mãi">
+                <div class="inline-flex items-baseline gap-0.5 rounded-lg bg-white/[0.14] px-2.5 py-1 text-white">
+                  <span id="cdDays" class="text-xs font-semibold tabular-nums">05</span>
+                  <span class="text-[9.5px] text-white/70">n</span>
+                </div>
+                <span class="text-white/45 text-xs font-semibold select-none">:</span>
+                <div class="inline-flex items-baseline gap-0.5 rounded-lg bg-white/[0.14] px-2.5 py-1 text-white">
+                  <span id="cdHours" class="text-xs font-semibold tabular-nums">14</span>
+                  <span class="text-[9.5px] text-white/70">g</span>
+                </div>
+                <span class="text-white/45 text-xs font-semibold select-none">:</span>
+                <div class="inline-flex items-baseline gap-0.5 rounded-lg bg-white/[0.14] px-2.5 py-1 text-white">
+                  <span id="cdMinutes" class="text-xs font-semibold tabular-nums">48</span>
+                  <span class="text-[9.5px] text-white/70">p</span>
+                </div>
+                <span class="text-white/45 text-xs font-semibold select-none">:</span>
+                <div id="cdSecondsBox" class="inline-flex items-baseline gap-0.5 rounded-lg bg-[#0071e3] px-2.5 py-1 text-white shadow-sm">
+                  <span id="cdSeconds" class="text-xs font-semibold tabular-nums">32</span>
+                  <span class="text-[9.5px] text-white/90">s</span>
+                </div>
+              </div>
+
+              <a
+                href="#featured-products"
+                id="heroBuyNowBtn"
+                class="text-xs font-medium text-white hover:text-sky-300 transition-colors whitespace-nowrap shrink-0"
+              >
+                Săn ưu đãi ›
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (6/12): 4 Crisp White Floating Showcase Cards (Zero Gray Overlay, Full Uncropped Packshots) -->
+        <div class="lg:col-span-6">
+          <div class="grid grid-cols-2 gap-3 sm:gap-3.5">
+            <!-- Tile 1: Dụng cụ viết -->
             <a
-              href="#featured-products"
-              id="heroBuyNowBtn"
-              class="text-xs font-medium text-[#0066cc] hover:underline whitespace-nowrap shrink-0"
+              href="{{ "san-pham/?cat=Stationery" | relURL }}"
+              class="group rounded-[22px] bg-white p-3 sm:p-3.5 shadow-[0_14px_32px_rgba(0,0,0,0.22)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
             >
-              Săn ngay ›
+              <div class="relative h-[112px] sm:h-[132px] w-full flex items-center justify-center overflow-hidden rounded-xl bg-white p-1">
+                <span class="absolute top-0 left-0 rounded-full bg-[#FCF6F0] text-[#9A4D28] px-2 py-0.5 text-[9.5px] font-semibold">Từ 10K</span>
+                <img
+                  src="{{ "images/prod-13.jpg" | relURL }}"
+                  alt="Dụng cụ viết"
+                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div class="pt-2.5 mt-1 border-t border-black/[0.06] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[13px] sm:text-[14px] font-semibold text-[#1d1d1f] leading-tight truncate">Dụng cụ viết</p>
+                  <p class="hidden sm:block text-[11px] text-[#6e6e73] mt-0.5 truncate">Bút gel, bút chì, dạ quang</p>
+                </div>
+                <span class="w-7 h-7 rounded-full bg-[#f5f5f7] group-hover:bg-[#0071e3] text-[#1d1d1f] group-hover:text-white flex items-center justify-center text-sm shrink-0 transition-colors">›</span>
+              </div>
+            </a>
+
+            <!-- Tile 2: Văn phòng phẩm -->
+            <a
+              href="{{ "san-pham/?cat=Workspace" | relURL }}"
+              class="group rounded-[22px] bg-white p-3 sm:p-3.5 shadow-[0_14px_32px_rgba(0,0,0,0.22)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+            >
+              <div class="relative h-[112px] sm:h-[132px] w-full flex items-center justify-center overflow-hidden rounded-xl bg-white p-1">
+                <span class="absolute top-0 left-0 rounded-full bg-[#EBF4FF] text-[#005BB5] px-2 py-0.5 text-[9.5px] font-semibold">Best Seller</span>
+                <img
+                  src="{{ "images/prod-37.jpg" | relURL }}"
+                  alt="Văn phòng phẩm"
+                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div class="pt-2.5 mt-1 border-t border-black/[0.06] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[13px] sm:text-[14px] font-semibold text-[#1d1d1f] leading-tight truncate">Văn phòng phẩm</p>
+                  <p class="hidden sm:block text-[11px] text-[#6e6e73] mt-0.5 truncate">Casio, sổ B5, flashcard</p>
+                </div>
+                <span class="w-7 h-7 rounded-full bg-[#f5f5f7] group-hover:bg-[#0071e3] text-[#1d1d1f] group-hover:text-white flex items-center justify-center text-sm shrink-0 transition-colors">›</span>
+              </div>
+            </a>
+
+            <!-- Tile 3: Tiện ích góc học tập -->
+            <a
+              href="{{ "san-pham/?cat=Tiện%20ích%20không%20gian" | relURL }}"
+              class="group rounded-[22px] bg-white p-3 sm:p-3.5 shadow-[0_14px_32px_rgba(0,0,0,0.22)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+            >
+              <div class="relative h-[112px] sm:h-[132px] w-full flex items-center justify-center overflow-hidden rounded-xl bg-white p-1">
+                <span class="absolute top-0 left-0 rounded-full bg-[#ECFDF5] text-[#047857] px-2 py-0.5 text-[9.5px] font-semibold">Chuẩn KTX</span>
+                <img
+                  src="{{ "images/prod-1.jpg" | relURL }}"
+                  alt="Tiện ích góc học tập"
+                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div class="pt-2.5 mt-1 border-t border-black/[0.06] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[13px] sm:text-[14px] font-semibold text-[#1d1d1f] leading-tight truncate">Tiện ích góc học tập</p>
+                  <p class="hidden sm:block text-[11px] text-[#6e6e73] mt-0.5 truncate">Giá đỡ, đèn LED, Pegboard</p>
+                </div>
+                <span class="w-7 h-7 rounded-full bg-[#f5f5f7] group-hover:bg-[#0071e3] text-[#1d1d1f] group-hover:text-white flex items-center justify-center text-sm shrink-0 transition-colors">›</span>
+              </div>
+            </a>
+
+            <!-- Tile 4: Thiết bị học tập -->
+            <a
+              href="{{ "san-pham/?cat=Năng%20suất" | relURL }}"
+              class="group rounded-[22px] bg-white p-3 sm:p-3.5 shadow-[0_14px_32px_rgba(0,0,0,0.22)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+            >
+              <div class="relative h-[112px] sm:h-[132px] w-full flex items-center justify-center overflow-hidden rounded-xl bg-white p-1">
+                <span class="absolute top-0 left-0 rounded-full bg-[#F5F4FB] text-[#4E4A84] px-2 py-0.5 text-[9.5px] font-semibold">Êm không ồn</span>
+                <img
+                  src="{{ "images/prod-16.jpg" | relURL }}"
+                  alt="Thiết bị học tập"
+                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div class="pt-2.5 mt-1 border-t border-black/[0.06] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[13px] sm:text-[14px] font-semibold text-[#1d1d1f] leading-tight truncate">Thiết bị học tập</p>
+                  <p class="hidden sm:block text-[11px] text-[#6e6e73] mt-0.5 truncate">Bàn phím cơ, chuột, tai nghe</p>
+                </div>
+                <span class="w-7 h-7 rounded-full bg-[#f5f5f7] group-hover:bg-[#0071e3] text-[#1d1d1f] group-hover:text-white flex items-center justify-center text-sm shrink-0 transition-colors">›</span>
+              </div>
             </a>
           </div>
         </div>
-      </div>
 
+      </div>
     </div>
   </div>
 
-  <!-- Row 2: Product Category Icon Ribbon -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-    <div id="categoryGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2 sm:gap-3">
+  <!-- Row 2: Unified Brand-Blue 2-Row Category Icon Grid (7 x 2 = 14 items on Desktop) -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6">
+    <div class="flex items-center justify-between gap-3 mb-3">
+      <p class="text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#6e6e73]">
+        Khám phá nhanh theo loại học cụ
+      </p>
+      <a href="{{ "san-pham/" | relURL }}" class="text-xs font-medium text-[#0066cc] hover:underline">
+        Xem tất cả ›
+      </a>
+    </div>
+
+    <div
+      id="categoryGrid"
+      class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2.5"
+    >
       {{ range $index, $cat := hugo.Data.categories }}
       <button
         type="button"
         data-cat-group="{{ $cat.group }}"
         data-cat-sub="{{ $cat.name }}"
         data-cat-name="{{ $cat.name }}"
-        class="w-full flex flex-col items-center text-center p-2.5 sm:p-3 rounded-2xl hover:bg-white/80 transition-all group focus:outline-none"
+        class="w-full flex flex-col items-center justify-center text-center px-2.5 py-3 rounded-2xl bg-white border border-black/[0.05] shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all group focus:outline-none"
       >
-        <div class="w-16 h-16 rounded-2xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.05)] flex items-center justify-center mb-2.5 group-hover:scale-105 transition-transform">
-          <svg class="w-7 h-7 stroke-[#1d1d1f] group-hover:stroke-[#0066cc] transition-colors" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+        <div class="w-10 h-10 rounded-xl bg-[#EBF4FF] text-[#0071E3] group-hover:bg-[#0071E3] group-hover:text-white flex items-center justify-center mb-2 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
             {{ $cat.svg | safeHTML }}
           </svg>
         </div>
-        <span class="text-[12px] font-medium text-[#1d1d1f] group-hover:text-[#0066cc] leading-snug transition-colors">
+        <span class="text-[11.5px] font-medium text-[#1d1d1f] group-hover:text-[#0066cc] leading-tight line-clamp-2 transition-colors">
           {{ $cat.name }}
         </span>
       </button>
