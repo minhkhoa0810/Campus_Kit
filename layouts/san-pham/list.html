@@ -47,8 +47,21 @@
 <section id="featured-products" class="pb-10 sm:pb-14" data-full-catalog="true">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
+    <!-- Mobile-Only 1-Tap Quick Category Filter Pills (HIDDEN ON PC lg:hidden) -->
+    <div id="mobileCatalogCatPills" class="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-3">
+      {{ range $idx, $item := .Site.Menus.categories }}
+      <button
+        type="button"
+        data-mobile-cat-pill="{{ $item.Identifier }}"
+        class="shrink-0 rounded-full px-3.5 py-2 text-xs font-medium border transition-colors whitespace-nowrap {{ if eq $idx 0 }}bg-[#1d1d1f] text-white border-[#1d1d1f] font-semibold{{ else }}bg-white text-[#1d1d1f] border-[#d2d2d7]{{ end }}"
+      >
+        {{ $item.Name }}
+      </button>
+      {{ end }}
+    </div>
+
     <!-- Mobile Filter Toggle -->
-    <div class="lg:hidden mb-5">
+    <div class="lg:hidden mb-4">
       <button
         id="toggleCatalogSidebarBtn"
         type="button"
@@ -598,8 +611,8 @@
           </div>
         </div>
 
-        <!-- Full 12-Product CampusKit 3D Flashcard Grid Floating Directly on #F5F5F7 -->
-        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+        <!-- Full Product CampusKit 3D Flashcard Grid (2-col Compact on Mobile < sm, Exact Desktop Layout sm:+) -->
+        <div id="productGrid" class="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-3">
           {{ range $index, $product := hugo.Data.products }}
           <article
             class="product-card ck-flashcard ck-card group"
@@ -615,28 +628,28 @@
             data-index="{{ $index }}"
             data-image="{{ strings.TrimPrefix "/" $product.image | relURL }}"
           >
-            <div class="ck-flashcard-inner !rounded-[24px] !shadow-[2px_4px_12px_rgba(0,0,0,0.05)] group-hover:!shadow-[2px_10px_26px_rgba(0,0,0,0.09)] transition-shadow duration-300">
+            <div class="ck-flashcard-inner !rounded-[18px] sm:!rounded-[24px] !shadow-[2px_4px_12px_rgba(0,0,0,0.05)] group-hover:!shadow-[2px_10px_26px_rgba(0,0,0,0.09)] transition-shadow duration-300">
 
               <!-- FRONT FACE: CampusKit WHITE PRODUCT TILE -->
-              <div class="ck-flashcard-face ck-flashcard-front !rounded-[24px] !border-0 bg-white">
+              <div class="ck-flashcard-face ck-flashcard-front !rounded-[18px] sm:!rounded-[24px] !border-0 bg-white">
                 <div>
                   <!-- Subtle Top Bar: subCategory + Flip Pill -->
-                  <div class="px-5 pt-4 pb-1 flex items-center justify-between gap-2">
-                    <span class="text-[11.5px] font-medium text-[#6e6e73] truncate">
+                  <div class="px-2.5 pt-2.5 sm:px-5 sm:pt-4 pb-1 flex items-center justify-between gap-1.5 sm:gap-2">
+                    <span class="text-[10px] sm:text-[11.5px] font-medium text-[#6e6e73] truncate">
                       {{ $product.subCategory }}
                     </span>
                     <button
                       type="button"
                       data-flip-card
-                      class="shrink-0 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] px-3 py-1 text-[11px] font-medium transition-colors"
+                      class="shrink-0 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium transition-colors"
                     >
-                      Lật <svg class="w-3 h-3 inline-block shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"/></svg>
+                      Lật <svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 inline-block shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"/></svg>
                     </button>
                   </div>
 
                   <!-- Clean Pure-White Square Product Packshot -->
-                  <div class="px-5 pt-2">
-                    <div class="relative aspect-square w-full rounded-[18px] bg-white border border-black/[0.04] p-2 flex items-center justify-center overflow-hidden cursor-pointer" data-flip-card title="Bấm để lật xem thông số chi tiết">
+                  <div class="px-2.5 pt-1 sm:px-5 sm:pt-2">
+                    <div class="relative aspect-square w-full rounded-[14px] sm:rounded-[18px] bg-white border border-black/[0.04] p-1.5 sm:p-2 flex items-center justify-center overflow-hidden cursor-pointer" data-flip-card title="Bấm để lật xem thông số chi tiết">
                       <img
                         src="{{ strings.TrimPrefix "/" $product.image | relURL }}?v=27"
                         alt="{{ $product.name }}"
@@ -646,32 +659,33 @@
                     </div>
                   </div>
 
-                  <!-- Subtle Color Finish Swatch Dots -->
-                  <div class="flex items-center justify-center gap-1.5 pt-3.5 pb-1" aria-hidden="true">
+                  <!-- Subtle Color Finish Swatch Dots (Desktop sm+ only for clean 2-col Mobile) -->
+                  <div class="hidden sm:flex items-center justify-center gap-1.5 pt-3.5 pb-1" aria-hidden="true">
                     <span class="w-2.5 h-2.5 rounded-full bg-[#2e2e30] shadow-[inset_0_1px_2px_rgba(0,0,0,0.3)]"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-[#e3e4e5] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)]"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-[#c8d0d8] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)]"></span>
                   </div>
 
                   <!-- Eyebrow + Prominent Bold Product Name ABOVE Specs + VND Price -->
-                  <div class="px-5 pt-2 pb-3">
-                    <p class="ck-eyebrow text-[11.5px] font-semibold text-[#b64400] tracking-tight mb-1">
-                      {{ $product.badge }} • Tiết kiệm {{ $product.discountPercent }}%
+                  <div class="px-2.5 pt-2 pb-2 sm:px-5 sm:pb-3">
+                    <p class="ck-eyebrow text-[9.5px] sm:text-[11.5px] font-semibold text-[#b64400] tracking-tight mb-1 truncate">
+                      <span class="sm:hidden">GIẢM {{ $product.discountPercent }}%</span>
+                      <span class="hidden sm:inline">{{ $product.badge }} • Tiết kiệm {{ $product.discountPercent }}%</span>
                     </p>
                     <h3
                       data-quick-view="{{ $product.id }}"
-                      class="text-[16px] sm:text-[17px] font-semibold text-[#1d1d1f] leading-snug tracking-[-0.015em] group-hover:text-[#0066cc] transition-colors cursor-pointer line-clamp-2 min-h-[2.7rem] mb-1.5"
+                      class="text-[12.5px] sm:text-[17px] font-semibold text-[#1d1d1f] leading-snug tracking-[-0.015em] group-hover:text-[#0066cc] transition-colors cursor-pointer line-clamp-2 min-h-[2.2rem] sm:min-h-[2.7rem] mb-1.5"
                     >
                       {{ $product.name }}
                     </h3>
-                    <p class="text-[12px] font-normal text-[#6e6e73] leading-relaxed line-clamp-2 mb-3">
+                    <p class="hidden sm:line-clamp-2 text-[12px] font-normal text-[#6e6e73] leading-relaxed mb-3">
                       {{ $product.specs }}
                     </p>
-                    <div class="flex items-baseline gap-2 pt-2 border-t border-[#f5f5f7]">
-                      <span class="text-[16px] font-semibold text-[#1d1d1f] tracking-tight">
+                    <div class="flex items-baseline gap-1.5 sm:gap-2 pt-1.5 sm:pt-2 border-t border-[#f5f5f7] flex-wrap">
+                      <span class="text-[13.5px] sm:text-[16px] font-semibold text-[#1d1d1f] tracking-tight tabular-nums">
                         {{ lang.FormatNumber 0 $product.price }}₫
                       </span>
-                      <span class="text-xs text-[#86868b] line-through">
+                      <span class="text-[10.5px] sm:text-xs text-[#86868b] line-through tabular-nums">
                         {{ lang.FormatNumber 0 $product.originalPrice }}₫
                       </span>
                     </div>
@@ -679,72 +693,73 @@
                 </div>
 
                 <!-- CampusKit Pill Actions -->
-                <div class="px-5 pb-5 pt-1 flex items-center gap-2">
+                <div class="px-2.5 pb-2.5 pt-0.5 sm:px-5 sm:pb-5 sm:pt-1 flex items-center gap-1.5 sm:gap-2">
                   <button
                     type="button"
                     data-quick-view="{{ $product.id }}"
-                    class="ck-pill-outline rounded-full border border-[#d2d2d7] hover:border-[#86868b] bg-white hover:bg-[#f5f5f7] text-[#1d1d1f] font-medium text-xs py-2 px-4 transition-colors shrink-0"
+                    class="ck-pill-outline !h-[34px] sm:!h-[38px] !px-2.5 sm:!px-4 rounded-full border border-[#d2d2d7] hover:border-[#86868b] bg-white hover:bg-[#f5f5f7] text-[#1d1d1f] font-medium text-[11px] sm:text-xs inline-flex items-center justify-center transition-colors shrink-0"
                   >
                     Xem
                   </button>
                   <button
                     type="button"
                     data-add-cart="{{ $product.id }}"
-                    class="ck-pill-blue flex-1 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-xs py-2 px-4 transition-colors flex items-center justify-center gap-1"
+                    class="ck-pill-blue h-[34px] sm:h-[38px] flex-1 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-[11px] sm:text-xs px-2 sm:px-4 transition-colors flex items-center justify-center gap-1 whitespace-nowrap"
                   >
-                    <span>+ Thêm giỏ</span>
+                    <span class="sm:hidden">+ Giỏ</span>
+                    <span class="hidden sm:inline">+ Thêm giỏ</span>
                   </button>
                 </div>
               </div>
 
               <!-- BACK FACE: CLEAN Spec Sheet -->
-              <div class="ck-flashcard-face ck-flashcard-back !rounded-[24px] !border-0 !bg-white !bg-none">
-                <div>
-                  <div class="px-5 pt-4 pb-3 border-b border-[#d2d2d7]/60 flex items-center justify-between gap-2">
-                    <span class="text-[11.5px] font-semibold text-[#6e6e73] truncate">
+              <div class="ck-flashcard-face ck-flashcard-back !rounded-[18px] sm:!rounded-[24px] !border-0 !bg-white !bg-none">
+                <div class="flex-1 overflow-y-auto no-scrollbar">
+                  <div class="px-3 pt-3 pb-2 sm:px-5 sm:pt-4 sm:pb-3 border-b border-[#d2d2d7]/60 flex items-center justify-between gap-1.5 sm:gap-2">
+                    <span class="text-[10px] sm:text-[11.5px] font-semibold text-[#6e6e73] truncate">
                       {{ $product.subCategory }}
                     </span>
                     <button
                       type="button"
                       data-flip-card
-                      class="shrink-0 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] px-3 py-1 text-[11px] font-medium transition-colors"
+                      class="shrink-0 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium transition-colors"
                     >
                       ↺ Lật lại
                     </button>
                   </div>
 
-                  <div class="p-5 space-y-3">
+                  <div class="p-3 sm:p-5 space-y-2 sm:space-y-3">
                     <div>
-                      <p class="text-[11px] font-semibold text-[#b64400] mb-0.5">Thông số kỹ thuật</p>
-                      <h4 class="text-sm font-semibold text-[#1d1d1f] leading-snug line-clamp-2">{{ $product.name }}</h4>
-                      <p class="text-[11.5px] text-[#6e6e73] mt-1 line-clamp-2">{{ $product.specs }}</p>
+                      <p class="text-[10px] sm:text-[11px] font-semibold text-[#b64400] mb-0.5">Thông số kỹ thuật</p>
+                      <h4 class="text-xs sm:text-sm font-semibold text-[#1d1d1f] leading-snug line-clamp-2">{{ $product.name }}</h4>
+                      <p class="text-[10.5px] sm:text-[11.5px] text-[#6e6e73] mt-1 line-clamp-2">{{ $product.specs }}</p>
                     </div>
 
-                    <div class="rounded-[16px] bg-[#f5f5f7] p-3.5">
-                      <ul class="space-y-2 text-[11.5px] text-[#1d1d1f] leading-snug">
+                    <div class="rounded-[12px] sm:rounded-[16px] bg-[#f5f5f7] p-2.5 sm:p-3.5">
+                      <ul class="space-y-1.5 sm:space-y-2 text-[10.5px] sm:text-[11.5px] text-[#1d1d1f] leading-snug">
                         {{ range $product.highlights }}
-                        <li class="flex items-start gap-2">
-                          <span class="text-[#0071e3] font-semibold shrink-0"><svg class="w-3 h-3 inline-block shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></span>
+                        <li class="flex items-start gap-1.5 sm:gap-2">
+                          <span class="text-[#0071e3] font-semibold shrink-0"><svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 inline-block shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></span>
                           <span class="line-clamp-2">{{ . }}</span>
                         </li>
                         {{ end }}
                       </ul>
                     </div>
 
-                    <div class="rounded-[14px] bg-[#f5f5f7] px-3.5 py-2.5 text-[11px] text-[#6e6e73] font-medium flex items-center gap-2">
+                    <div class="hidden sm:flex rounded-[14px] bg-[#f5f5f7] px-3.5 py-2.5 text-[11px] text-[#6e6e73] font-medium items-center gap-2">
                       <span class="w-1.5 h-1.5 rounded-full bg-[#0071e3] shrink-0"></span>
                       <span class="truncate">Bảo hành: <strong class="text-[#1d1d1f] font-semibold">{{ $product.warranty | default "1 đổi 1 trong 30 ngày" }}</strong></span>
                     </div>
                   </div>
                 </div>
 
-                <div class="px-5 pb-5 pt-3 border-t border-[#d2d2d7]/60 bg-white flex items-center justify-between gap-2">
-                  <span class="text-sm font-semibold text-[#1d1d1f]">{{ lang.FormatNumber 0 $product.price }}₫</span>
-                  <div class="flex items-center gap-2">
-                    <button type="button" data-quick-view="{{ $product.id }}" class="rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] px-3.5 py-1.5 text-xs font-medium transition-colors">
+                <div class="px-3 pb-3 pt-2 sm:px-5 sm:pb-5 sm:pt-3 border-t border-[#d2d2d7]/60 bg-white flex items-center justify-between gap-1.5 sm:gap-2">
+                  <span class="text-xs sm:text-sm font-semibold text-[#1d1d1f] tabular-nums">{{ lang.FormatNumber 0 $product.price }}₫</span>
+                  <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button type="button" data-quick-view="{{ $product.id }}" class="hidden sm:inline-flex rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] px-3.5 py-1.5 text-xs font-medium transition-colors">
                       Xem
                     </button>
-                    <button type="button" data-add-cart="{{ $product.id }}" class="ck-pill-blue rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white px-4 py-1.5 text-xs font-medium transition-colors">
+                    <button type="button" data-add-cart="{{ $product.id }}" class="ck-pill-blue rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white px-2.5 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium transition-colors">
                       + Giỏ
                     </button>
                   </div>

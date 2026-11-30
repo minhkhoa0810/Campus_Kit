@@ -291,6 +291,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const totalQty = persisted.cart.reduce((sum, item) => sum + item.qty, 0);
     if (badge) badge.textContent = totalQty;
+    const mobileBadge = document.getElementById('mobileBottomCartBadge');
+    if (mobileBadge) mobileBadge.textContent = totalQty;
     if (!container || !subtotalEl) return;
 
     if (persisted.cart.length === 0) {
@@ -790,6 +792,15 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-pressed', String(isActive));
     });
 
+    // Sync Mobile-Only Quick Category Filter Pills on /san-pham/
+    document.querySelectorAll('[data-mobile-cat-pill]').forEach((btn) => {
+      const isActive = btn.dataset.mobileCatPill === uiState.activeCategory;
+      btn.className = isActive
+        ? 'shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold border transition-colors whitespace-nowrap bg-[#1d1d1f] text-white border-[#1d1d1f]'
+        : 'shrink-0 rounded-full px-3.5 py-2 text-xs font-medium border transition-colors whitespace-nowrap bg-white text-[#1d1d1f] border-[#d2d2d7]';
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+
     // Sync Sidebar Category Accordion Rows on /san-pham/
     document.querySelectorAll('#catalogCategoryList [data-catalog-cat]').forEach((btn) => {
       const catId = btn.dataset.catalogCat;
@@ -1120,7 +1131,19 @@ document.addEventListener('DOMContentLoaded', () => {
   // Cart Drawer Events
   const cartBackdrop = document.getElementById('cartDrawerBackdrop');
   document.getElementById('openCartBtn')?.addEventListener('click', () => Motion.openDrawer(cartBackdrop, null, 'right'));
+  document.getElementById('mobileBottomCartBtn')?.addEventListener('click', () => Motion.openDrawer(cartBackdrop, null, 'right'));
   document.getElementById('closeCartBtn')?.addEventListener('click', () => Motion.closeDrawer(cartBackdrop, null, 'right'));
+
+  // Mobile-Only Quick Category Filter Pills on /san-pham/
+  document.getElementById('mobileCatalogCatPills')?.addEventListener('click', (e) => {
+    const pill = e.target.closest('[data-mobile-cat-pill]');
+    if (!pill || !productGrid) return;
+    const cat = pill.dataset.mobileCatPill;
+    uiState.activeCategory = cat;
+    uiState.activeSubCategory = 'all';
+    uiState.openAccordionCat = cat === 'all' ? null : cat;
+    updateProductsView();
+  });
   cartBackdrop?.addEventListener('click', (e) => {
     if (e.target === cartBackdrop) Motion.closeDrawer(cartBackdrop, null, 'right');
   });

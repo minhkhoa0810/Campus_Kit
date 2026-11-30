@@ -7,11 +7,11 @@
     <div class="pointer-events-none absolute -bottom-32 right-1/4 w-[380px] h-[380px] rounded-full bg-[#38bdf8]/20 blur-[100px]" aria-hidden="true"></div>
     <div class="pointer-events-none absolute inset-0 opacity-[0.06]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;" aria-hidden="true"></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11 lg:py-14">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-11 lg:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 lg:gap-10 items-center">
 
         <!-- Left Column (6/12): Flagship Brand Statement, CTAs & Frosted Flash Sale -->
-        <div class="lg:col-span-6 space-y-5">
+        <div class="lg:col-span-6 space-y-4 sm:space-y-5">
           <div class="inline-flex items-center gap-2.5 rounded-full bg-white/[0.12] backdrop-blur-md border border-white/[0.18] pl-1.5 pr-4 py-1.5 shadow-sm">
             <img
               src="{{ "images/logo-icon.png" | relURL }}"
@@ -23,30 +23,32 @@
             </span>
           </div>
 
-          <div class="space-y-3.5">
-            <h1 class="text-4xl sm:text-5xl lg:text-[58px] font-semibold tracking-[-0.03em] leading-[1.08] text-white">
+          <div class="space-y-3 sm:space-y-3.5">
+            <h1 class="text-[32px] sm:text-5xl lg:text-[58px] font-semibold tracking-[-0.03em] leading-[1.08] text-white">
               <span>{{ .Site.Params.brandName | default "CampusKit" }}.</span>
               <span class="text-[#a1a1a6] !text-[#CBD5E1]">{{ .Site.Params.slogan | default "Đủ Đồ Dùng, Vào Học Là Chiến!" }}</span>
             </h1>
-            <p class="text-[14.5px] sm:text-[15.5px] text-slate-200/85 leading-relaxed max-w-lg">
+            <p class="text-[13.5px] sm:text-[15.5px] text-slate-200/85 leading-relaxed max-w-lg">
               Trọn bộ học cụ tối giản giá sinh viên cho góc học tập KTX: từ <strong class="font-medium text-white">bút viết, sổ vở, máy tính</strong> đến <strong class="font-medium text-white">bàn phím êm, tai nghe chống ồn và đèn học</strong>.
             </p>
           </div>
 
-          <!-- 2 High-Contrast CTAs -->
-          <div class="flex flex-wrap items-center gap-3 pt-0.5">
+          <!-- 2 High-Contrast CTAs (Balanced 2-col on Mobile, Inline on Desktop) -->
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
             <a
               href="{{ "san-pham/" | relURL }}"
-              class="ck-pill-blue inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0071e3] hover:bg-[#1a84f0] text-white text-xs sm:text-[13.5px] font-medium px-6 py-3 shadow-[0_10px_28px_rgba(0,113,227,0.45)] transition-all"
+              class="ck-pill-blue inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0071e3] hover:bg-[#1a84f0] text-white text-xs sm:text-[13.5px] font-medium px-3.5 sm:px-6 py-3 shadow-[0_10px_28px_rgba(0,113,227,0.45)] transition-all text-center"
             >
-              <span>Khám phá {{ len hugo.Data.products }} sản phẩm</span>
+              <span class="sm:hidden">Khám phá {{ len hugo.Data.products }} SP</span>
+              <span class="hidden sm:inline">Khám phá {{ len hugo.Data.products }} sản phẩm</span>
               <span aria-hidden="true">›</span>
             </a>
             <a
               href="{{ "combo/" | relURL }}"
-              class="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/[0.12] hover:bg-white/[0.2] backdrop-blur-md border border-white/[0.22] text-white text-xs sm:text-[13.5px] font-medium px-5 py-3 transition-all"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/[0.12] hover:bg-white/[0.2] backdrop-blur-md border border-white/[0.22] text-white text-xs sm:text-[13.5px] font-medium px-3.5 sm:px-5 py-3 transition-all text-center"
             >
-              <span>Xem Combo tiết kiệm</span>
+              <span class="sm:hidden">Xem Combo</span>
+              <span class="hidden sm:inline">Xem Combo tiết kiệm</span>
               <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -206,17 +208,20 @@
   <!-- Row 2: Unified Brand-Blue 2-Row Category Icon Grid (7 x 2 = 14 items on Desktop) -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6">
     <div class="flex items-center justify-between gap-3 mb-3">
-      <p class="text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#6e6e73]">
-        Khám phá nhanh theo loại học cụ
-      </p>
-      <a href="{{ "san-pham/" | relURL }}" class="text-xs font-medium text-[#0066cc] hover:underline">
+      <div class="flex items-center gap-2">
+        <p class="text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#6e6e73]">
+          Khám phá nhanh theo loại học cụ
+        </p>
+        <span class="sm:hidden text-[10.5px] text-[#86868b]">← Vuốt →</span>
+      </div>
+      <a href="{{ "san-pham/" | relURL }}" class="text-xs font-medium text-[#0066cc] hover:underline shrink-0">
         Xem tất cả ›
       </a>
     </div>
 
     <div
       id="categoryGrid"
-      class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2.5"
+      class="grid grid-rows-2 grid-flow-col auto-cols-[96px] overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid-rows-none sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2.5"
     >
       {{ range $index, $cat := hugo.Data.categories }}
       <button
@@ -224,7 +229,7 @@
         data-cat-group="{{ $cat.group }}"
         data-cat-sub="{{ $cat.name }}"
         data-cat-name="{{ $cat.name }}"
-        class="w-full flex flex-col items-center justify-center text-center px-2.5 py-3 rounded-2xl bg-white border border-black/[0.05] shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all group focus:outline-none"
+        class="w-full snap-start flex flex-col items-center justify-center text-center px-2 sm:px-2.5 py-2.5 sm:py-3 rounded-2xl bg-white border border-black/[0.05] shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all group focus:outline-none"
       >
         <div class="w-10 h-10 rounded-xl bg-[#EBF4FF] text-[#0071E3] group-hover:bg-[#0071E3] group-hover:text-white flex items-center justify-center mb-2 transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
