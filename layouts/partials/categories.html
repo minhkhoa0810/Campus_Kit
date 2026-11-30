@@ -125,7 +125,7 @@
                   ƯU ĐÃI -{{ $heroProd.discountPercent }}%
                 </span>
                 <img
-                  src="{{ strings.TrimPrefix "/" $heroProd.image | relURL }}"
+                  src="{{ strings.TrimPrefix "/" $heroProd.image | relURL }}?v=27"
                   alt="{{ $heroProd.name }}"
                   loading="lazy"
                   class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
@@ -246,7 +246,7 @@
                       title="Chạm để lật xem thông số mặt sau"
                     >
                       <img
-                        src="{{ strings.TrimPrefix "/" $product.image | relURL }}"
+                        src="{{ strings.TrimPrefix "/" $product.image | relURL }}?v=27"
                         alt="{{ $product.name }}"
                         loading="lazy"
                         class="w-full h-full object-contain ck-card-img"

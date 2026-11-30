@@ -16,7 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (/^https?:\/\//.test(path)) return path;
     const base = (GLOBAL.baseURL || '/').replace(/\/+$/, '');
     const clean = String(path).replace(/^\/+/, '');
-    return `${base}/${clean}`;
+    const suffix = clean.startsWith('images/prod-') && !clean.includes('?') ? '?v=27' : '';
+    return `${base}/${clean}${suffix}`;
   }
 
   const CATALOG = (GLOBAL.products || []).map((p, idx) => ({

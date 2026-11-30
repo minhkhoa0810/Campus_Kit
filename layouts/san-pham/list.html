@@ -634,14 +634,14 @@
                     </button>
                   </div>
 
-                  <!-- Clean Square Product Photo -->
+                  <!-- Clean Pure-White Square Product Packshot -->
                   <div class="px-5 pt-2">
-                    <div class="relative aspect-square w-full rounded-[18px] bg-[#f5f5f7] overflow-hidden cursor-pointer" data-flip-card title="Bấm để lật xem thông số chi tiết">
+                    <div class="relative aspect-square w-full rounded-[18px] bg-white border border-black/[0.04] p-2 flex items-center justify-center overflow-hidden cursor-pointer" data-flip-card title="Bấm để lật xem thông số chi tiết">
                       <img
-                        src="{{ strings.TrimPrefix "/" $product.image | relURL }}"
+                        src="{{ strings.TrimPrefix "/" $product.image | relURL }}?v=27"
                         alt="{{ $product.name }}"
                         loading="lazy"
-                        class="w-full h-full object-cover object-center ck-card-img"
+                        class="w-full h-full object-contain object-center ck-card-img"
                       />
                     </div>
                   </div>
